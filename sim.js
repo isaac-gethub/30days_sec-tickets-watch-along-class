@@ -12,7 +12,7 @@ function fields(S,list){var h='<table class="fl">';list.forEach(function(f){
  return h+'</table>'}
 function gui(S,sc,inner){var tb=(sc.tb||[]).map(function(b){return '<span class="ab'+(b.sep?'':'')+H(S,b.id)+'"'+D(b.id)+'>'+E(b.label)+'</span>'}).join('');
  var st=S.status?'<i></i>'+E(S.status[1]):'<i></i>';
- return '<div class="gui"><div class="tt"><b>'+E(sc.title)+'</b><span>'+E(W.sys)+' ('+E(W.client)+') &middot; '+E(W.company)+'</span></div>'
+ return '<div class="gui"><div class="tt"><b>'+E(sc.title)+'</b><span>'+E(sc.sys||W.sys)+' ('+E(W.client)+') &middot; '+E(W.company)+'</span></div>'
  +'<div class="mb"><span>Menu</span><span>Edit</span><span>Favorites</span><span>Extras</span><span>System</span><span>Help</span></div>'
  +'<div class="tb"><span class="ic'+H(S,'enter')+'"'+D('enter')+'>&#10003;</span><span class="in cmd'+C(S,'cmd')+H(S,'cmd')+'"'+D('cmd')+' style="min-width:170px">'+E(V(S,'cmd',''))+'</span><span class="ic">&#9664;</span><span class="ic">&#9650;</span><span class="sep"></span>'+tb+'</div>'
  +'<div class="body">'+inner+(S.popup&&SIM.pops[S.popup]?pop(S,SIM.pops[S.popup]):'')+'</div><div class="sb '+(S.status?S.status[0]:'')+'">'+st+'</div></div>'}
@@ -56,6 +56,10 @@ K['nw:form']=function(S,sc){var tab=S.props.tab||(sc.tabs&&sc.tabs[0].id),h='';
  else if(sc.fields)h+=fields(S,sc.fields);
  (sc.areas||[]).forEach(function(a){h+='<div class="lbl">'+E(a.label)+'</div><div class="in ta'+C(S,a.id)+H(S,a.id)+'"'+D(a.id)+' style="min-height:'+(a.h||50)+'px">'+E(V(S,a.id,''))+'</div>'});
  return nwFrame(S,sc,h+nwBtns(S,sc.btns))};
+
+SIM.tx=function(code,screen,say1,say2){return [{type:{f:'cmd',s:'/n'+code},say:say1||('Type slash n '+code+' in the command field.')},{key:'Enter',then:{go:screen},say:say2||'Press Enter.'}]};
+K['web:tiles']=function(S,sc){var h='<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">'+(sc.tiles||[]).map(function(t){var miss=S.props['hide_'+t.id];return miss?'':'<div class="tile'+H(S,t.id)+'"'+D(t.id)+'><b>'+E(t.label)+'</b><span>'+E(t.sub||'')+'</span></div>'}).join('')+'</div>'+(S.popup&&SIM.pops[S.popup]?pop(S,SIM.pops[S.popup]):'');
+ return '<div class="web"><div class="wh"><b>'+E(sc.app||'Fiori launchpad')+'</b><span>'+E(sc.when||'')+'</span></div><div class="wb" style="position:relative"><h3>'+E(sc.heading||'')+'</h3>'+h+(S.status?'<div class="nmsg '+S.status[0]+'">'+E(S.status[1])+'</div>':'')+'</div></div>'};
 SIM.add=function(day){for(var k in day.screens)SIM.screens[k]=day.screens[k];for(var p in (day.pops||{}))SIM.pops[p]=day.pops[p]};
 SIM.est=function(a){var n=a.say?a.say.split(/\s+/).length/2.4+0.4:0,min=a.d||(a.type?a.type.s.length*0.06+0.6:a.click?1.4:a.key?0.9:1.2);return Math.max(n,min)};
 SIM.cues=function(step,real){var t=0,out=[];step.acts.forEach(function(a,i){var d=real&&real[i]?real[i][1]:SIM.est(a);out.push([t,d]);t+=d});out.total=t+0.8;return out};

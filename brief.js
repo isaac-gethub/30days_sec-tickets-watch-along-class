@@ -5,7 +5,7 @@ window.WB_MAP={1:[0,1,2,3,3,4,5,6,6],2:[0,0,1,2,3,4,5],3:[0,1,2,3,4,5,6],4:[0,1,
 function applyBrief(d){var b=window.WB[d.n];if(d.briefed||!b)return;d.briefed=true;var SIM=window.SIM,id='bf'+d.n,L=['The picture','Why it matters','What to keep in mind'];
  var map=(window.WB_MAP||{})[d.n];
  d.steps.forEach(function(s,i){s.aud=i+1;var k=map?map[i]:Math.min(b.plan.length-1,Math.floor(i*b.plan.length/d.steps.length));var p=b.plan[k];if(p){s.whyT=p[0];s.why=p[1]}});
- SIM.screens[id+'a']={kind:'web:notes',app:'Before you start',heading:'Day '+d.n+': what today is about',when:'Read this first',static:b.what.map(function(t,i){return [L[i]||'Background',t]})};
+ SIM.screens[id+'a']={kind:'web:notes',app:'Before you start',heading:(window.dlabel?dlabel(d.n):'Day '+d.n)+': what today is about',when:'Read this first',static:b.what.map(function(t,i){return [L[i]||'Background',t]})};
  var terms=(b.terms||[]).slice(0,5);
  SIM.screens[id+'b']={kind:'web:notes',app:'Before you start',heading:'Words you will hear today',when:'Key terms',static:terms.map(function(t){return [t[0],t[1]]})};
  SIM.screens[id+'c']={kind:'web:notes',app:'Before you start',heading:'Mistakes to avoid, and how you know you are done',when:'Last check',static:(b.watch||[]).map(function(t,i){return ['Avoid '+(i+1),t]}).concat((b.proof||[]).map(function(t,i){return ['Done when '+(i+1),t]}))};

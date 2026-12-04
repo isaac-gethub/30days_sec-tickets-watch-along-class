@@ -43,7 +43,7 @@ textarea{width:100%;min-height:90px;padding:9px;border:1px solid #8aa0ba;border-
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="world.js"></script><script src="sim.js"></script><script src="brief.js"></script><script src="d01.js"></script><script src="d02.js"></script><script src="d03.js"></script><script src="d04.js"></script><script src="d05.js"></script><script src="d06.js"></script><script src="d07.js"></script><script src="d08.js"></script><script src="d09.js"></script><script src="d10.js"></script><script src="d11.js"></script><script src="d12.js"></script><script src="d13.js"></script><script src="d14.js"></script><script src="d15.js"></script><script src="d16.js"></script><script src="d17.js"></script><script src="d18.js"></script><script src="d19.js"></script><script src="d20.js"></script><script src="d21.js"></script><script src="d22.js"></script><script src="d23.js"></script><script src="d24.js"></script><script src="d25.js"></script><script src="d26.js"></script><script src="d27.js"></script><script src="d28.js"></script><script src="d29.js"></script><script src="d30.js"></script>
+<script>window.dlabel=function(n){return n>30?'Add-on '+(n-30):'Day '+n}</script><script src="world.js"></script><script src="sim.js"></script><script src="brief.js"></script><script src="d01.js"></script><script src="d02.js"></script><script src="d03.js"></script><script src="d04.js"></script><script src="d05.js"></script><script src="d06.js"></script><script src="d07.js"></script><script src="d08.js"></script><script src="d09.js"></script><script src="d10.js"></script><script src="d11.js"></script><script src="d12.js"></script><script src="d13.js"></script><script src="d14.js"></script><script src="d15.js"></script><script src="d16.js"></script><script src="d17.js"></script><script src="d18.js"></script><script src="d19.js"></script><script src="d20.js"></script><script src="d21.js"></script><script src="d22.js"></script><script src="d23.js"></script><script src="d24.js"></script><script src="d25.js"></script><script src="d26.js"></script><script src="d27.js"></script><script src="d28.js"></script><script src="d29.js"></script><script src="d30.js"></script><script src="addon_brief.js"></script><script src="d31.js"></script><script src="d32.js"></script><script src="d33.js"></script><script src="d34.js"></script>
 <script>
 var SB=null,USER=null,DAY=null,SI=0,CUES=[],T=0,PLAYING=false,AUD=new Audio(),HAVEA=false,LAST=0,SPD=1,NOTES={};
 var $=function(i){return document.getElementById(i)};
@@ -55,9 +55,9 @@ function init(){try{SB=supabase.createClient(CFG.url,CFG.key)}catch(e){}
  $('go').onclick=function(){$('lm').textContent='Signing in...';SB.auth.signInWithPassword({email:$('em').value.trim().toLowerCase(),password:$('pw').value}).then(function(r){if(r.error){$('lm').textContent='Sign-in failed: '+r.error.message;return}USER=r.data.user;home()})};
  $('rs').onclick=function(){var e=$('em').value.trim().toLowerCase();if(!e){$('lm').textContent='Type your email first.';return}SB.auth.resetPasswordForEmail(e,{redirectTo:location.href.split('?')[0]}).then(function(){$('lm').textContent='If that email has an account, a reset link is on its way.'})}}
 function home(){for(var k in window.WD.days)window.applyBrief(window.WD.days[k]);$('who').innerHTML=(USER.email||'')+' <button id="so">Sign out</button>';$('so').onclick=function(){SB&&SB.auth.signOut();location.reload()};
- var h='';for(var n=1;n<=30;n++){var d=window.WD.days[n];h+=d?'<button data-d="'+n+'"><b>Day '+n+'</b> &middot; '+d.title+' <span class="note">('+(d.steps.length-1)+' steps + briefing)</span></button>':'<button class="soon" disabled>Day '+n+' &middot; coming soon</button>'}
+ var h='';for(var n=1;n<=34;n++){var d=window.WD.days[n];if(n===31)h+='<div class="note" style="margin:14px 0 6px"><b>Add-on modules: beyond the day to day</b></div>';h+=d?'<button data-d="'+n+'"><b>'+dlabel(n)+'</b> &middot; '+d.title+' <span class="note">('+(d.steps.length-1)+' steps + briefing)</span></button>':'<button class="soon" disabled>'+dlabel(n)+' &middot; coming soon</button>'}
  $('dl').innerHTML=h;[].forEach.call($('dl').querySelectorAll('button[data-d]'),function(b){b.onclick=function(){openDay(+b.dataset.d)}});show('vDays')}
-function openDay(n){DAY=window.WD.days[n];$('dt').textContent='Day '+n+': '+DAY.title;
+function openDay(n){DAY=window.WD.days[n];$('dt').textContent=dlabel(n)+': '+DAY.title;
  $('sl').innerHTML=DAY.steps.map(function(s,i){return '<button data-i="'+i+'">'+(s.aud===0?'Background':s.aud+'. '+s.title)+'</button>'}).join('');
  [].forEach.call($('sl').querySelectorAll('button'),function(b){b.onclick=function(){loadStep(+b.dataset.i,true)}});show('vPlay');fit();setTimeout(fit,50);loadStep(0,false)}
 function fit(){var box=$('stagebox'),wr=document.querySelector('.wrap').clientWidth-4,top=box.getBoundingClientRect().top+window.scrollY,avail=window.innerHeight-top-12,s=Math.max(.4,Math.min(1,wr/960,avail/560));$('stage').style.transform='scale('+s+')';box.style.width=(960*s)+'px';box.style.height=(560*s)+'px'}
@@ -73,10 +73,10 @@ function nextDayN(){var n=DAY.n+1;return window.WD.days[n]?n:0}
 function navState(){var last=SI===DAY.steps.length-1,nx=nextDayN();$('endc').classList.add('hide');
  $('bPrev').disabled=(SI===0);
  if(last){$('bNext').innerHTML=nx?'Next day &#9197;':'End of Days built';$('bNext').disabled=!nx}else{$('bNext').innerHTML='Next &#9197;';$('bNext').disabled=false}}
-function showEnd(){var nx=nextDayN(),h='<b>Day '+DAY.n+' complete.</b> ';
- h+=nx?'Next up: Day '+nx+', '+window.WD.days[nx].title+'<br>':'The next days are coming soon.<br>';
- if(nx)h+='<button class="btn" id="eN">Start Day '+nx+'</button>';
- h+='<button class="btn alt" id="eR">Watch Day '+DAY.n+' again</button><button class="btn alt" id="eA">All days</button>';
+function showEnd(){var nx=nextDayN(),h='<b>'+dlabel(DAY.n)+' complete.</b> ';
+ h+=nx?'Next up: '+dlabel(nx)+', '+window.WD.days[nx].title+'<br>':'You have finished the whole course. Well done.<br>';
+ if(nx)h+='<button class="btn" id="eN">Start '+dlabel(nx)+'</button>';
+ h+='<button class="btn alt" id="eR">Watch '+dlabel(DAY.n)+' again</button><button class="btn alt" id="eA">All days</button>';
  $('endc').innerHTML=h;$('endc').classList.remove('hide');
  if(nx)$('eN').onclick=function(){openDay(nx)};$('eR').onclick=function(){loadStep(0,false)};$('eA').onclick=function(){$('back').click()}}
 function draw(){var st=DAY.steps[SI],S=SIM.stateAt(st,CUES,T);$('stage').innerHTML=SIM.html(S)+curHtml(S);$('cap').textContent=S.cap||'';$('pf').style.width=Math.min(100,T/CUES.total*100)+'%'}

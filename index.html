@@ -43,7 +43,7 @@ textarea{width:100%;min-height:90px;padding:9px;border:1px solid #8aa0ba;border-
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="world.js"></script><script src="sim.js"></script><script src="d01.js"></script><script src="d02.js"></script><script src="d03.js"></script><script src="d04.js"></script><script src="d05.js"></script>
+<script src="world.js"></script><script src="sim.js"></script><script src="brief.js"></script><script src="d01.js"></script><script src="d02.js"></script><script src="d03.js"></script><script src="d04.js"></script><script src="d05.js"></script>
 <script>
 var SB=null,USER=null,DAY=null,SI=0,CUES=[],T=0,PLAYING=false,AUD=new Audio(),HAVEA=false,LAST=0,SPD=1,NOTES={};
 var $=function(i){return document.getElementById(i)};
@@ -54,18 +54,18 @@ function init(){try{SB=supabase.createClient(CFG.url,CFG.key)}catch(e){}
  SB.auth.getSession().then(function(r){if(r.data.session){USER=r.data.session.user;home()}});
  $('go').onclick=function(){$('lm').textContent='Signing in...';SB.auth.signInWithPassword({email:$('em').value.trim().toLowerCase(),password:$('pw').value}).then(function(r){if(r.error){$('lm').textContent='Sign-in failed: '+r.error.message;return}USER=r.data.user;home()})};
  $('rs').onclick=function(){var e=$('em').value.trim().toLowerCase();if(!e){$('lm').textContent='Type your email first.';return}SB.auth.resetPasswordForEmail(e,{redirectTo:location.href.split('?')[0]}).then(function(){$('lm').textContent='If that email has an account, a reset link is on its way.'})}}
-function home(){$('who').innerHTML=(USER.email||'')+' <button id="so">Sign out</button>';$('so').onclick=function(){SB&&SB.auth.signOut();location.reload()};
- var h='';for(var n=1;n<=30;n++){var d=window.WD.days[n];h+=d?'<button data-d="'+n+'"><b>Day '+n+'</b> &middot; '+d.title+' <span class="note">('+d.steps.length+' steps)</span></button>':'<button class="soon" disabled>Day '+n+' &middot; coming soon</button>'}
+function home(){for(var k in window.WD.days)window.applyBrief(window.WD.days[k]);$('who').innerHTML=(USER.email||'')+' <button id="so">Sign out</button>';$('so').onclick=function(){SB&&SB.auth.signOut();location.reload()};
+ var h='';for(var n=1;n<=30;n++){var d=window.WD.days[n];h+=d?'<button data-d="'+n+'"><b>Day '+n+'</b> &middot; '+d.title+' <span class="note">('+(d.steps.length-1)+' steps + briefing)</span></button>':'<button class="soon" disabled>Day '+n+' &middot; coming soon</button>'}
  $('dl').innerHTML=h;[].forEach.call($('dl').querySelectorAll('button[data-d]'),function(b){b.onclick=function(){openDay(+b.dataset.d)}});show('vDays')}
 function openDay(n){DAY=window.WD.days[n];$('dt').textContent='Day '+n+': '+DAY.title;
- $('sl').innerHTML=DAY.steps.map(function(s,i){return '<button data-i="'+i+'">'+(i+1)+'. '+s.title+'</button>'}).join('');
+ $('sl').innerHTML=DAY.steps.map(function(s,i){return '<button data-i="'+i+'">'+(s.aud===0?'Background':s.aud+'. '+s.title)+'</button>'}).join('');
  [].forEach.call($('sl').querySelectorAll('button'),function(b){b.onclick=function(){loadStep(+b.dataset.i,true)}});show('vPlay');fit();setTimeout(fit,50);loadStep(0,false)}
 function fit(){var box=$('stagebox'),wr=document.querySelector('.wrap').clientWidth-4,top=box.getBoundingClientRect().top+window.scrollY,avail=window.innerHeight-top-12,s=Math.max(.4,Math.min(1,wr/960,avail/560));$('stage').style.transform='scale('+s+')';box.style.width=(960*s)+'px';box.style.height=(560*s)+'px'}
 window.onresize=fit;
 function loadStep(i,play){saveNote();SI=i;var st=DAY.steps[i];PLAYING=false;AUD.pause();T=0;
- [].forEach.call($('sl').children,function(b,k){b.classList.toggle('on',k===i)});$('doo').innerHTML='<b>Do this yourself:</b> '+st.do;
- var base='audio/d'+('0'+DAY.n).slice(-2)+'_s'+(i+1);HAVEA=false;CUES=SIM.cues(st,null);
- cuesFor(DAY.n).then(function(all){var c=all&&all[i+1];if(c){CUES=c;CUES.total=c[c.length-1][0]+c[c.length-1][1]+.5;AUD.src=base+'.mp3';AUD.playbackRate=SPD;HAVEA=true}draw();if(play)setP(true)}).catch(function(){draw();if(play)setP(true)});
+ [].forEach.call($('sl').children,function(b,k){b.classList.toggle('on',k===i)});$('doo').innerHTML='<b>'+(st.aud===0?'Read first:':'Do this yourself:')+'</b> '+st.do+(st.why?'<div style="margin-top:6px"><b>Why this step: </b>'+st.why+'</div>':'');
+ var base='audio/d'+('0'+DAY.n).slice(-2)+'_s'+st.aud;HAVEA=false;CUES=SIM.cues(st,null);
+ cuesFor(DAY.n).then(function(all){var c=all&&all[st.aud];if(c){CUES=c;CUES.total=c[c.length-1][0]+c[c.length-1][1]+.5;AUD.src=base+'.mp3';AUD.playbackRate=SPD;HAVEA=true}draw();if(play)setP(true)}).catch(function(){draw();if(play)setP(true)});
  $('nt').value=NOTES['d'+DAY.n+'s'+i]||'';$('ns').textContent='';loadNote()}
 var CC={};function cuesFor(n){if(!CC[n])CC[n]=fetch('audio/cues_d'+('0'+n).slice(-2)+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});return CC[n]}
 function draw(){var st=DAY.steps[SI],S=SIM.stateAt(st,CUES,T);$('stage').innerHTML=SIM.html(S)+curHtml(S);$('cap').textContent=S.cap||'';$('pf').style.width=Math.min(100,T/CUES.total*100)+'%'}
@@ -77,6 +77,7 @@ function tick(){if(!PLAYING)return;var now=performance.now();if(HAVEA&&!AUD.paus
  if(T>=CUES.total){T=CUES.total;draw();placeCursor();setP(false);if(!$('ap').checked&&SI<DAY.steps.length-1)loadStep(SI+1,true);return}
  draw();placeCursor();requestAnimationFrame(tick)}
 function seekRel(){draw();placeCursor()}
+$('back').onclick=function(){PLAYING=false;AUD.pause();saveNote();show('vDays')};
 $('bPlay').onclick=function(){setP(!PLAYING)};
 $('bNext').onclick=function(){if(SI<DAY.steps.length-1)loadStep(SI+1,true)};
 $('bPrev').onclick=function(){if(T>3)loadStep(SI,true);else if(SI>0)loadStep(SI-1,true);else loadStep(0,true)};

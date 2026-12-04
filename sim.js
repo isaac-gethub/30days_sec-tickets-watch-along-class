@@ -41,6 +41,21 @@ var K={
   return '<div class="web"><div class="wh"><b>'+E(sc.app||'Notebook')+'</b><span>'+E(sc.when||'')+'</span></div><div class="wb">'+h+'</div></div>'},
  'web:talk':function(S,sc){return '<div class="web"><div class="wh"><b>'+E(sc.app||'Conversation')+'</b><span>'+E(sc.when||'')+'</span></div><div class="wb"><h3>'+E(sc.heading)+'</h3><div class="talk">'+(S.props.lines||[]).map(function(l,i){return '<div class="bub '+(l.me?'me':'o')+H(S,'b'+i)+'"'+D('b'+i)+'><small>'+E(l.who)+'</small>'+E(l.text)+'</div>'}).join('')+'</div></div></div>'}
 };
+
+function nwBtns(S,list){return list&&list.length?'<div style="margin:8px 0;display:flex;gap:8px;flex-wrap:wrap">'+list.map(function(b){return '<span class="ab'+H(S,b.id)+'"'+D(b.id)+'>'+E(b.label)+'</span>'}).join('')+'</div>':''}
+function nwGrid(S,sc){var h='';if(sc.fields)h+=fields(S,sc.fields);h+=nwBtns(S,sc.btns);
+ h+='<table class="alv"><tr>'+sc.cols.map(function(c){return '<th>'+E(c)+'</th>'}).join('')+'</tr>';
+ (sc.rows||[]).forEach(function(r,i){var cls=(r.cls||'')+(S.props.sel===i&&sc.sel!==false?' sel':'');h+='<tr class="'+cls+H(S,'r'+i)+'"'+D('r'+i)+'>'+r.v.map(function(c,j){return '<td'+D('r'+i+'c'+j)+' class="'+H(S,'r'+i+'c'+j).trim()+'">'+E(c)+'</td>'}).join('')+'</tr>'});
+ return h+'</table>'}
+function nwFrame(S,sc,inner){var m=S.status?'<div class="nmsg '+S.status[0]+'">'+E(S.status[1])+'</div>':'';
+ return '<div class="web"><div class="wh"><b>'+E(sc.app||'NetWeaver Business Client · GRC Access Control')+'</b><span>'+E(sc.when||('GQP ('+W.client+') · '+W.company))+'</span></div><div class="wb" style="position:relative"><h3>'+E(sc.heading||'')+'</h3>'+inner+(S.popup&&SIM.pops[S.popup]?pop(S,SIM.pops[S.popup]):'')+m+'</div></div>'}
+K['nw:grid']=function(S,sc){return nwFrame(S,sc,nwGrid(S,sc))};
+K['nw:form']=function(S,sc){var tab=S.props.tab||(sc.tabs&&sc.tabs[0].id),h='';
+ if(sc.top)h+=fields(S,sc.top);
+ if(sc.tabs){h+='<div class="tabs">'+sc.tabs.map(function(t){return '<span class="'+(t.id===tab?'on':'')+H(S,'tab-'+t.id)+'"'+D('tab-'+t.id)+'>'+E(t.label)+'</span>'}).join('')+'</div><div class="tpanel">'+(sc.tabGrid&&sc.tabGrid[tab]?nwGrid(S,sc.tabGrid[tab]):fields(S,(sc.tabFields||{})[tab]||[]))+'</div>'}
+ else if(sc.fields)h+=fields(S,sc.fields);
+ (sc.areas||[]).forEach(function(a){h+='<div class="lbl">'+E(a.label)+'</div><div class="in ta'+C(S,a.id)+H(S,a.id)+'"'+D(a.id)+' style="min-height:'+(a.h||50)+'px">'+E(V(S,a.id,''))+'</div>'});
+ return nwFrame(S,sc,h+nwBtns(S,sc.btns))};
 SIM.add=function(day){for(var k in day.screens)SIM.screens[k]=day.screens[k];for(var p in (day.pops||{}))SIM.pops[p]=day.pops[p]};
 SIM.est=function(a){var n=a.say?a.say.split(/\s+/).length/2.4+0.4:0,min=a.d||(a.type?a.type.s.length*0.06+0.6:a.click?1.4:a.key?0.9:1.2);return Math.max(n,min)};
 SIM.cues=function(step,real){var t=0,out=[];step.acts.forEach(function(a,i){var d=real&&real[i]?real[i][1]:SIM.est(a);out.push([t,d]);t+=d});out.total=t+0.8;return out};

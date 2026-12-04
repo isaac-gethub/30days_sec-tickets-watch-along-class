@@ -52,3 +52,5 @@
 .logon{height:100%;background:linear-gradient(135deg,#1f3864,#3a6fb0);display:flex;align-items:center;justify-content:center}
 .logon .card{background:#fff;width:420px;padding:22px;border-radius:6px}.logon h3{margin:0 0 12px;color:#1f3864}
 .sim .wb{overflow:hidden}
+.nmsg{position:absolute;left:0;right:0;bottom:0;padding:6px 12px;font-size:12.5px;background:#e9eef5;border-top:1px solid #b8c6d8}.nmsg.s{background:#e3f4e8;color:#166534}.nmsg.e{background:#fdecea;color:#b42318}
+.alv td.ok{color:#166534;font-weight:700}

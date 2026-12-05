@@ -1,49 +1,31 @@
-/* Module 2, Unit 9: Continuous Control Monitoring. */
-(function(){window.WD=window.WD||{days:{}};
-var day={n:34,title:'Continuous Control Monitoring',
+(function(){window.WD=window.WD||{days:{}};var TX=function(a,b,c,d){return window.SIM.tx(a,b,c,d)};
+var day={n:34,title:'FUE and SAP Licensing Basics',
 screens:{
- m1:{kind:'nw:grid',app:'Two ways to know a control works',when:'Comparison',heading:'A yearly test against continuous monitoring',sel:false,cols:['Question','Yearly test','Continuous monitoring'],rows:[{v:['When is it checked?','Once or twice a year','Every day or every week']},{v:['How much is checked?','A sample','Every item']},{v:['When is a failure found?','Months later','Within days']},{v:['What does the tester do?','Runs the test','Checks that the monitor itself can be trusted']}]},
- m2:{kind:'nw:grid',app:'Candidates',when:'Thornfield controls',heading:'Which controls suit monitoring?',sel:false,cols:['Control','Data available in systems?','A clear rule?','Suitable'],rows:[{v:['Leavers lose access within 2 business days','Yes','Yes','Yes']},{v:['No invoice is paid twice','Yes','Yes','Yes']},{v:['Manual journals have a second approver','Yes','Yes','Yes']},{v:['Finance director reviews the monthly results','No','No: it needs judgement','No']},{v:['Stock is counted at year end','No','No','No']}]},
- m3:{kind:'nw:grid',app:'Monitor M-01',when:'Rule definition',heading:'Leaver monitor: what the rule says',sel:false,cols:['Part','Definition'],rows:[{v:['Data read','HR leaver file and the ERP user list, every night']},{v:['Rule','Alert if a leaver has an unlocked account 2 business days after the leave date']},{v:['Alert goes to','IT service desk manager']},{v:['Must be cleared within','1 business day, with a reason']},{v:['Rule owner','Internal control']},{v:['Last changed','14.01.2026, approved']}]},
- m4:{kind:'xl:sheet',file:'M2_U09_Monitoring',tab:'Rule test',cols:['Case','Planted record','Expected','Monitor did','Pass?'],rows:[['1','Leaver locked the same day','No alert','No alert',''],['2','Leaver locked after 5 business days','Alert','Alert',''],['3','Leaver never locked','Alert','Alert',''],['4','Contractor who left, not in the HR file','Alert','No alert',''],['5','Person who left and was rehired','No alert','No alert','']],stat:'Five test records planted in the quality system'},
- m5:{kind:'xl:sheet',file:'M2_U09_Monitoring',tab:'Run log',cols:['Week','Leaver records read','Alerts raised','Alerts cleared in time','Check'],rows:[['W40','24','1','1',''],['W41','31','0','0',''],['W42','27','2','1',''],['W43','0','0','0',''],['W44','29','1','1',''],['W45','33','0','0','']],stat:'Monitor M-01, weekly summary'},
- m6:{kind:'xl:sheet',file:'M2_U09_Monitoring',tab:'Tuning',cols:['Monitor','Month','Alerts','Real problems','Share that were real'],rows:[['M-02 duplicate invoices','September','240','12',''],['M-02 duplicate invoices','October','231','10',''],['M-02 after tuning','November','14','12','']],stat:'Tuning in November: recurring monthly charges excluded, with approval'},
- m7:{kind:'web:notes',app:'Workpaper',when:'Conclusions',heading:'Can the monitors be relied on?',areas:[{id:'k1',label:'Four things I check about any monitor',h:80},{id:'k2',label:'M-01 leaver monitor',h:60}]}
+ a4su01:{kind:'gui:form',title:'Maintain Users',heading:'SU01: licence data of a user',top:[{id:'u',label:'User',value:'TRN_FIN7'}],tabs:[{id:'lic',label:'Licence data'}],tabFields:{lic:[{id:'ut',label:'Contractual user type',value:'Professional'},{id:'sp',label:'Special version',value:''}]},tb:[]},
+ a4use:{kind:'nw:grid',app:'Use types',heading:'What is one FUE?',sel:false,cols:['Use type','Who','Users per FUE'],rows:[{v:['Advanced','Broad access to the system','1']},{v:['Core','Narrower operational access','5']},{v:['Self-service','Only their own data: timesheets, expenses','30']}]},
+ a4role:{kind:'nw:grid',app:'Role against licence type',heading:'Classification follows what is authorized',sel:false,cols:['User','Role','What they do','Counted as'],rows:[{v:['FIN_ONE','Wide finance role','Views three reports','Advanced'],cls:'bad'},{v:['FIN_TWO','Display finance role','Views three reports','Core']},{v:['EMP_A','Timesheet role','Own timesheet','Self-service']}]},
+ a4do:{kind:'web:notes',app:'Your notebook',heading:'What the security team can do',when:'Practical list',static:[['1','Design roles by function and keep them tight'],['2','Separate light user roles from heavy user roles'],['3','Remove access nobody uses'],['4','Keep the licence data on each user correct'],['5','Review role changes for their licence effect before approving']]},
+ a4ex:{kind:'nw:grid',app:'Worked example, illustrative numbers',heading:'1,000 users expected in S/4HANA',sel:false,cols:['Case','Advanced','Core','Self-service','FUE needed'],rows:[{v:['All classed Advanced','1000','0','0','1000'],cls:'bad'},{v:['After review','150','350','500','150 + 70 + 17 = about 237']}]},
+ a4care:{kind:'web:notes',app:'Be careful',heading:'Four things not to do',when:'Awareness, not advice',static:[['1','Do not guess a licence type from a job title'],['2','Do not change a contractual type without asking the licence owner'],['3','Do not give your own opinion on what the company owes SAP'],['4','Keep an audit record of any licence data change you make']]}
 },
 pops:{},
 steps:[
-{title:'Two ways to know a control works',do:'Read the comparison of a yearly test and continuous monitoring. Note what changes for the tester.',acts:[
- {go:'m1',say:'Unit nine. In module one a control was tested once or twice a year, on a sample. More than half the controls adverts in the jobs database now ask for continuous monitoring: a rule that checks every item, every day or week.'},
- {hl:['r0','r1'],say:'Checked every day, on every item, where a yearly test takes a sample.'},
- {hl:['r2'],say:'A failure is found within days. Under a yearly test, the leaver you found in October might have had access since March.'},
- {hl:['r3'],say:'And your job changes. You no longer run the test. You check that the monitor itself can be trusted.'}]},
-{title:'Which controls suit monitoring',do:'Read the list of candidate controls. For each note whether the data is in systems, whether there is a clear rule, and whether it suits monitoring.',acts:[
- {go:'m2',say:'Not every control can be monitored. Two questions decide it.'},
- {hl:['r0','r1','r2'],say:'Is the data in systems, and is there a clear rule? For leavers, duplicate invoices and journal approvals, yes to both.'},
- {hl:['r3'],say:'A director reviewing the monthly results needs judgement. No rule can do that.'},
- {hl:['r4'],say:'And a stock count happens in a warehouse. These stay with yearly testing. Monitoring adds to testing. It does not replace it.'}]},
-{title:'Read the rule',do:'Open the definition of monitor M-01. Note the data it reads, the rule, who receives alerts, the time limit, the owner and when it last changed.',acts:[
- {go:'m3',say:'Open a monitor. It is a control in its own right, and it has a definition.'},
- {hl:['r0','r1'],say:'It reads the leaver file and the user list every night, and alerts when a leaver still has an unlocked account after two business days. The same wording as the control.'},
- {hl:['r2','r3'],say:'The alert goes to a named manager, and must be cleared in one business day, with a reason.'},
- {hl:['r4','r5'],say:'The rule has an owner, and its last change was approved. A rule that anyone can change quietly is not a control.'}]},
-{title:'Test the monitor',do:'Open the Rule test tab. Five records were planted. Compare what the monitor did with what was expected and mark each case.',acts:[
- {go:'m4',say:'How do you know the rule works? You plant records where you already know the answer.'},
- {type:{f:'E2',s:'=IF(C2=D2,"Pass","Fail")'},say:'Compare expected with actual.'},
- {fill:{E2:'Pass',E3:'Pass',E4:'Pass',E5:'Fail',E6:'Pass'},hl:['E2','E3','E4','E6'],say:'Four cases pass, including the rehire, which should not alert.'},
- {hl:['E5','B5'],say:'One fails. A contractor who left raised no alert, because contractors are not in the HR file the monitor reads. The monitor is blind to a whole group of people. You would never see this from the alert list, because the problem is an alert that does not exist.'}]},
-{title:'Read the run log',do:'Open the Run log tab. For each week check that records were read and that alerts were cleared in time.',acts:[
- {go:'m5',say:'Now the run log, week by week.'},
- {type:{f:'E2',s:'=IF(B2=0,"Nothing read",IF(C2=D2,"OK","Alert not cleared"))'},say:'Two checks. Did it read anything, and were the alerts cleared in time?'},
- {fill:{E2:'OK',E3:'OK',E4:'Alert not cleared',E5:'Nothing read',E6:'OK',E7:'OK'},hl:['E4'],say:'In week forty two, one of two alerts was not cleared in time. An alert nobody acts on is the same as no alert.'},
- {hl:['E5','B5','C5'],say:'And week forty three. No alerts. It looks like the best week of all. But zero records were read. The data feed failed, and a monitor with no data reports no problems. Always look at records read before you look at alerts.'}]},
-{title:'Too many alerts',do:'Open the Tuning tab. Work out what share of alerts were real problems before and after tuning.',acts:[
- {go:'m6',say:'The opposite problem. A second monitor, for duplicate invoices.'},
- {type:{f:'E2',s:'=D2/C2'},say:'What share of alerts were real?'},
- {fill:{E2:'5%',E3:'4%',E4:'86%'},hl:['E2','E3'],say:'In September and October, about one alert in twenty was real. People stop reading alerts like that, and the real ones are lost in the noise.'},
- {hl:['E4','C4','D4'],say:'In November the rule was tuned to leave out recurring monthly charges. Fourteen alerts, twelve real. The same twelve problems, now visible. Note that the tuning was approved. Tuning is a rule change.'}]},
-{title:'Write the conclusions',do:'Write the four things you check about any monitor, then your conclusion on the leaver monitor.',acts:[
- {go:'m7',type:{f:'k1',s:'1. The rule matches the control and changes are approved.\n2. It catches planted cases.\n3. It read data on every run.\n4. Alerts are cleared in time, with reasons.'},say:'Four checks for any monitor. Write them down. They are your test programme from now on.'},
- {type:{f:'k2',s:'Not yet reliable. Contractors are not covered; no data was read in W43; one alert not cleared in W42. Yearly testing still needed for 2026.'},say:'And the conclusion for this one. Until those three points are fixed, the yearly test stays. That is the end of unit nine.'}]}
+{title:'What a licence is based on',do:'Find the contractual user type in the licence data tab of the user in SU01. The system is measured with USMM. The contract wording always wins.',acts:[{go:'easy',say:'Add on four. A short module on licensing, for awareness, not advice. What a company owes SAP is decided by its contract, and the contract wins.'}].concat(TX('SU01','a4su01'),[
+ {hl:['f0'],say:'Each user has a contractual user type on the licence data tab.'},
+ {say:'The system is measured with the transaction U S M M. With subscription S slash four hana, the measure is a pooled one called the Full Use Equivalent.'}])},
+{title:'The three use types and the ratio',do:'Learn the ratio: 1 advanced, 5 core or 30 self service users make one FUE.',acts:[{go:'a4use',say:'Each use type is worth a fixed part of one F U E.'},
+ {hl:['r0'],say:'Advanced: one user is one F U E.'},
+ {hl:['r1'],say:'Core: five users make one.'},
+ {hl:['r2'],say:'Self service: thirty users make one. An advanced user costs five times a core user, and thirty times a self service user.'}]},
+{title:'Roles and licence type are linked',do:'See how a broad role can push a user into a higher use type, even if they only view a few reports.',acts:[{go:'a4role',say:'The classification follows what a person is authorized to do, not what they usually do.'},
+ {hl:['r0'],say:'A wide finance role makes this person count as advanced, though they only view three reports.'},
+ {hl:['r1'],say:'A tight display role counts as core, for the same work.'},
+ {say:'Old ECC roles that are too wide often move into S slash four hana unchanged, and push the cost up.'}]},
+{title:'What the security team can do',do:'Design tight roles, separate light and heavy roles, remove unused access, keep licence data correct, and review role changes for licence effect.',acts:[{go:'a4do',hl:['s0','s1','s2','s3','s4'],say:'Five practical things. Design roles by function and keep them tight. Separate light roles from heavy ones. Remove access nobody uses. Keep the licence data correct. And review role changes for their licence effect before approving.'},
+ {say:'Before a move to S slash four hana, ask the licence owner to estimate the F U E need from your role design. A clean up often saves more than it costs.'}]},
+{title:'A worked example and the cautions',do:'Work the example: 1,000 users, classed all Advanced against after review. Then read the four cautions.',acts:[{go:'a4ex',say:'A company expects one thousand users.'},
+ {hl:['r0'],say:'If all are classed advanced, it needs one thousand F U E.'},
+ {hl:['r1'],say:'After review: one hundred fifty advanced, three hundred fifty core, five hundred self service. That is about two hundred thirty seven. Only the matching of users to roles changed. The numbers are illustrations, the contract decides.'},
+ {go:'a4care',hl:['s0','s1','s2','s3'],say:'Four cautions. Do not guess a licence type from a job title. Do not change a contractual type without the licence owner. Give no opinion on what the company owes SAP. And keep an audit record of any change you make.'}]}
 ]};
-window.WD.days[34]=day;})();
+window.WD.days[34]=day;if(window.SIM)window.SIM.add(day);})();

@@ -1,50 +1,50 @@
-/* Module 2, Unit 11: Controls in Implementations and New Systems. */
+/* Module 2, Unit 2: Security Concept, Policies and Standards. */
 (function(){window.WD=window.WD||{days:{}};
-var day={n:36,title:'Controls in Implementations and New Systems',
+var day={n:36,title:'Security Concept, Policies and Standards',
 screens:{
- n1:{kind:'nw:grid',app:'Timeline',when:'Thornfield: new expense system, live 01.02.2027',heading:'What a tester does before, at and after go-live',sel:false,cols:['When','Question','Your work'],rows:[{v:['Before go-live','Were controls built into the design and tested?','Review the project\'s own evidence']},{v:['At go-live','Did the data move across completely? Who has access on day one?','Check the reconciliation and the access list']},{v:['After go-live','Did the general controls work from the first day?','Test from the go-live date, not from when you arrive']}]},
- n2:{kind:'nw:grid',app:'Project review',when:'Evidence held by the project',heading:'Six things to ask the project for',sel:false,cols:['Item','Evidence','Status'],rows:[{v:['Key controls listed in the design','Design document, signed by finance','Seen']},{v:['Each key control has a test in the test plan','Test plan','4 of 6 controls have a test'],cls:'bad'},{v:['Business users signed off their testing','Sign-off sheets','Seen']},{v:['Converted data reconciled and signed off','Reconciliation','In progress']},{v:['Go or no-go decision recorded','Meeting record','Meeting on 25.01.2027']},{v:['Project team access removed after go-live','Access list with end dates','Not seen'],cls:'bad'}]},
- n3:{kind:'xl:sheet',file:'M2_U11_NewSystem',tab:'Data conversion',cols:['Data','Old system count','New system count','Old total','New total','Agreed?'],rows:[['Open expense claims','1,204','1,204','310,450','310,450',''],['Employee bank details','2,150','2,150','n/a','n/a',''],['Approval limits','86','84','n/a','n/a',''],['Unpaid advances','143','143','58,900','57,400','']],stat:'Trial conversion, 18.01.2027'},
- n4:{kind:'xl:sheet',file:'M2_U11_NewSystem',tab:'Day one access',cols:['User','Who','Access','End date set?','Action'],rows:[['PRJ01','Project consultant','Wide','Yes',''],['PRJ02','Project consultant','Wide','No',''],['PRJ03','Vendor support','Wide','No',''],['ADM01','Thornfield administrator','Wide','n/a',''],['FIN12','Finance user','Normal','n/a','']],stat:'Planned access on go-live day'},
- n5:{kind:'nw:grid',app:'General controls',when:'Planned start for the new system',heading:'When does each control start to operate?',sel:false,cols:['Control','Planned start','Gap after go-live'],rows:[{v:['New users approved before creation','01.02.2027','None']},{v:['Leavers removed within 2 business days','01.02.2027','None']},{v:['Changes tested and approved','15.03.2027, after the support team takes over','Six weeks'],cls:'bad'},{v:['Access review','End of the first quarter','Acceptable: it is quarterly']}]},
- n6:{kind:'nw:grid',app:'Go or no-go',when:'Meeting 25.01.2027',heading:'Criteria and where they stand',sel:false,cols:['Criterion','Status','Your view'],rows:[{v:['All severe test defects closed','Met','']},{v:['Data conversion agreed','Not met: two differences','Must be explained before go-live'],cls:'bad'},{v:['Key controls tested','4 of 6','The two untested controls need a test, or a manual check until they have one'],cls:'bad'},{v:['Support team ready','Met','']}]},
- n7:{kind:'web:notes',app:'Memo',when:'To the audit lead, before go-live',heading:'Expense system: control readiness',areas:[{id:'p1',label:'Must be fixed before go-live',h:60},{id:'p2',label:'Must be in place from day one',h:60}]}
+ m2toc:{kind:'nw:grid',app:'Authorization concept',heading:'Halden authorization concept: table of contents',sel:false,cols:['Section','What it answers'],rows:[{v:['1. Scope and systems','Which systems and clients does this cover?']},{v:['2. Roles and responsibilities','Who owns a role, who approves, who builds?']},{v:['3. Role design principles','How are roles built: single, derived, composite?']},{v:['4. Naming conventions','What is every role, user and firefighter ID called?']},{v:['5. User types and lifecycle','How do people join, move and leave?']},{v:['6. Critical access and segregation of duties','What may never be combined, and who decides exceptions?']},{v:['7. Emergency access','When and how is firefighter access used?']},{v:['8. Change and transport of roles','How does a role change reach production?']},{v:['9. Reviews and evidence','What is reviewed, how often, and what proof is kept?']}]},
+ m2lvl:{kind:'nw:grid',app:'Document levels',heading:'Policy, standard, procedure: three different documents',sel:false,cols:['Level','It says','Example at Halden','Owner'],rows:[{v:['Policy','What must be true','Access is granted on least privilege and approved by the role owner.','Chief information security officer']},{v:['Standard','The rule you can measure','Passwords have at least 12 characters. Unused dialog users are locked after 90 days.','Security lead']},{v:['Procedure','The steps to follow','How to process a leaver within one working day.','Security team']}]},
+ m2name:{kind:'nw:grid',app:'Authorization concept, section 4',heading:'Naming conventions',sel:false,cols:['Object','Pattern','Example'],rows:[{v:['Single role','ZS_ area _ task','ZS_FI_AP_INVOICE']},{v:['Derived role','ZD_ area _ task _ org value','ZD_FI_AP_INVOICE_1000']},{v:['Composite role','ZC_ area _ job','ZC_FI_AP_CLERK']},{v:['Firefighter ID','FF_ area _ number','FF_FI_01']},{v:['Technical user','SVC_ system _ purpose','SVC_GRC_SYNC']}]},
+ m2chk:{kind:'gui:alv',title:'Role list',heading:'Roles in S4D checked against the naming convention',cols:['Role','Follows the convention','Problem'],rows:[{v:['ZS_FI_AP_INVOICE','Yes','']},{v:['Z_TEST_JOHN','No','Named after a person, no area or task'],cls:'bad'},{v:['ZD_MM_GR_POST_1000','Yes','']},{v:['COPY_OF_SAP_ALL','No','A copy of full access, outside every rule'],cls:'bad'},{v:['ZC_FI_AP_CLERK','Yes','']}]},
+ m2par:{kind:'gui:alv',title:'RSPARAM',heading:'Logon settings in S4Q compared with the standard',cols:['Parameter','Standard says','System value','Result'],rows:[{v:['login/min_password_lng','12','8','Below standard'],cls:'bad'},{v:['login/fails_to_user_lock','5','5','Meets standard']},{v:['login/password_expiration_time','90','0','Passwords never expire'],cls:'bad'},{v:['rdisp/gui_auto_logout','1800','1800','Meets standard']}]},
+ m2sec:{kind:'web:notes',app:'Authorization concept, section 3',heading:'Role design principles: your draft',when:'Write it so a new joiner can follow it',areas:[{id:'s3a',label:'Principle 1',h:44},{id:'s3b',label:'Principle 2',h:44},{id:'s3c',label:'Principle 3',h:44}]},
+ m2proc:{kind:'web:notes',app:'Procedure',heading:'Leaver procedure: your draft',when:'Steps, owner and proof',areas:[{id:'p1',label:'Trigger and owner',h:44},{id:'p2',label:'Steps',h:90},{id:'p3',label:'Proof kept',h:44}]}
 },
 pops:{},
 steps:[
-{title:'Before, at and after go-live',do:'Read the timeline. Note the question and your work at each of the three points.',acts:[
- {go:'n1',say:'Unit eleven. Seven in ten controls adverts mention an implementation or a transformation. When a company brings in a new system, a tester who waits until year end arrives too late. Your work has three points.'},
- {hl:['r0'],say:'Before go live: were controls built into the design, and tested? You review what the project itself produced.'},
- {hl:['r1'],say:'At go live: did the data move across completely, and who has access on the first day?'},
- {hl:['r2'],say:'After go live: did the general controls work from the first day? The audit period for the new system starts at go live, not when testing starts.'}]},
-{title:'Ask the project for evidence',do:'Read the six items to ask the project for. Note the evidence for each and where it stands.',acts:[
- {go:'n2',say:'Six things to ask the project for.'},
- {hl:['r0','r2'],say:'The key controls are listed in the design and signed by finance. Business users signed off their testing.'},
- {hl:['r1'],say:'But only four of the six key controls have a test in the test plan. A control nobody tested may not work on day one.'},
- {hl:['r3','r4'],say:'The data reconciliation is in progress, and the go or no go meeting is next week.'},
- {hl:['r5'],say:'And nobody can show you when the project team\'s access will be removed. We will come back to that.'}]},
-{title:'Check the data conversion',do:'Open the Data conversion tab. For each kind of data compare counts and totals between the old and new system.',acts:[
- {go:'n3',say:'The data conversion. Old system against new, by count and by total.'},
- {type:{f:'F2',s:'=IF(AND(B2=C2,D2=E2),"Yes","No")'},say:'Both must agree.'},
- {fill:{F2:'Yes',F3:'Yes',F4:'No',F5:'No'},hl:['F2','F3'],say:'Open claims and bank details agree.'},
- {hl:['B4','C4'],say:'Approval limits: eighty six in the old system, eighty four in the new. Two managers have no limit. Their claims will either be stuck, or approved without a limit.'},
- {hl:['D5','E5'],say:'Unpaid advances: the count agrees, and the total is fifteen hundred short. The same number of records with a different total means a value changed on the way. A count alone would have missed it.'}]},
-{title:'Check day one access',do:'Open the Day one access tab. For each user with wide access check whether an end date is set.',acts:[
- {go:'n4',say:'Access on the first day. Project people need wide access to fix problems. The risk is that they keep it.'},
- {type:{f:'E2',s:'=IF(AND(C2="Wide",D2="No"),"Set an end date","OK")'},say:'Wide access with no end date.'},
- {fill:{E2:'OK',E3:'Set an end date',E4:'Set an end date',E5:'OK',E6:'OK'},hl:['E3','E4'],say:'A consultant and the vendor\'s support account, both wide, both with no end date. A year from now these would be the forgotten accounts you find in an access review. Fix it before they exist.'}]},
-{title:'When each control starts',do:'Read the planned start date of each general control for the new system. Find the gap after go-live.',acts:[
- {go:'n5',say:'The general controls. For each, when does it start to operate?'},
- {hl:['r0','r1'],say:'New users and leavers: from the first day.'},
- {hl:['r3'],say:'The access review starts at the end of the quarter, which is fine for a quarterly control.'},
- {hl:['r2'],say:'Change control starts six weeks after go live, when the support team takes over. For six weeks, changes go to the live system with no control. And those are the weeks with the most changes. Raise it now, so the project uses the control from day one.'}]},
-{title:'The go or no-go meeting',do:'Read the go or no-go criteria and where each stands. Note your view on the two that are not met.',acts:[
- {go:'n6',say:'The go or no go meeting. You do not decide. You advise.'},
- {hl:['r0','r3'],say:'Defects are closed and the support team is ready.'},
- {hl:['r1'],say:'The data conversion is not agreed. Your view: the two differences must be explained before go live.'},
- {hl:['r2'],say:'Two key controls are untested. Your view: test them, or put a manual check in place until they are. Advice that offers a way forward is taken. Advice that only says no is ignored.'}]},
-{title:'Write the readiness memo',do:'Write the memo to the audit lead: what must be fixed before go-live, and what must be in place from day one.',acts:[
- {go:'n7',type:{f:'p1',s:'1. Two approval limits missing and 1,500 difference in advances: explain and correct.\n2. Two key controls have no test.'},say:'Write the memo. First, what must be fixed before go live.'},
- {type:{f:'p2',s:'1. End dates on PRJ02 and PRJ03.\n2. Change control from 01.02.2027, not 15.03.2027.'},say:'And what must be in place from the first day. Four points, each one cheaper to fix now than to report next year. That is the end of unit eleven.'}]}
+{title:'Read the table of contents',do:'Open the Halden authorization concept. Read the nine section titles and the question each one answers. An auditor will ask for this document first.',acts:[
+ {go:'m2toc',say:'Unit two. Senior consultants do not only build roles. They write the rules that roles follow. That document is the authorization concept.'},
+ {hl:['r0','r1'],say:'It starts with scope, and with who does what. Who owns a role, who approves it, and who builds it.'},
+ {hl:['r2','r3','r4'],say:'Then how roles are built, what everything is called, and how people join, move and leave.'},
+ {hl:['r5','r6'],say:'Then the sensitive parts: critical access, segregation of duties, and emergency access.'},
+ {hl:['r7','r8'],say:'And last, how changes reach production, and what is reviewed. Nine sections. If one is missing, an auditor will find the gap.'}]},
+{title:'Policy, standard, procedure',do:'Learn the three document levels. For each, note what it says, one example and who owns it.',acts:[
+ {go:'m2lvl',say:'People mix up three words: policy, standard and procedure. They are three different documents.'},
+ {hl:['r0'],say:'A policy says what must be true. It is short, and a senior person owns it.'},
+ {hl:['r1'],say:'A standard is the rule you can measure. Twelve characters. Ninety days. You can test a system against it.'},
+ {hl:['r2'],say:'A procedure is the steps. Who does what, in which order, and what proof is kept.'}]},
+{title:'The naming convention',do:'Read section 4. Learn the pattern for single, derived and composite roles, firefighter IDs and technical users.',acts:[
+ {go:'m2name',say:'Section four, naming. A good name tells you what a role is before you open it.'},
+ {hl:['r0','r1'],say:'A single role names the area and the task. A derived role adds the organisation value, here company code one thousand.'},
+ {hl:['r2'],say:'A composite role names the job, because it collects the tasks one job needs.'},
+ {hl:['r3','r4'],say:'Firefighter IDs and technical users have their own patterns, so nobody mistakes them for a person.'}]},
+{title:'Test roles against the convention',do:'Open the role list in S4D. Mark each role as following the convention or not, and write the problem for each failure.',acts:[
+ {go:'m2chk',say:'A convention only helps if someone checks it. Here is the role list from the development system.'},
+ {hl:['r0','r2','r4'],say:'These three follow the pattern. You can read the area and the task from the name.'},
+ {hl:['r1'],say:'This one is named after a person. It has no area and no task. Nobody will know what it is for in a year.'},
+ {hl:['r3'],say:'And this one is a copy of full access. It breaks every rule in the concept. Report it today, do not wait for the review.'}]},
+{title:'Test the system against the standard',do:'Compare the logon parameters in S4Q with the password standard. List each parameter that does not meet it.',acts:[
+ {go:'m2par',say:'Now test a standard. The password standard gives numbers, and the system has parameters. Compare them.'},
+ {hl:['r0'],say:'The standard says twelve characters. The system allows eight. That is a finding.'},
+ {hl:['r2'],say:'The standard says passwords expire after ninety days. The system value is zero, which means never.'},
+ {hl:['r1','r3'],say:'These two meet the standard. Write down both results. A test that only lists failures cannot be repeated.'}]},
+{title:'Write the role design principles',do:'Draft section 3 of the concept: three role design principles, each in one sentence a new joiner can follow.',acts:[
+ {go:'m2sec',type:{f:'s3a',s:'One single role covers one task. Roles are never built for a named person.'},say:'Now you write. Section three, role design principles. Keep each one to a sentence.'},
+ {type:{f:'s3b',s:'Organisation values are set only in derived roles. The master role holds no organisation values.'},say:'The second principle separates what a role does from where it applies.'},
+ {type:{f:'s3c',s:'Composite roles collect the single roles of one job. No authorization data is maintained in a composite.'},say:'The third explains composites. Three sentences, and a builder can now decide without asking you.'}]},
+{title:'Write the leaver procedure',do:'Draft the leaver procedure: the trigger and owner, the steps in order, and the proof that is kept.',acts:[
+ {go:'m2proc',type:{f:'p1',s:'Trigger: HR leaver notice. Owner: security team, same working day.'},say:'Last, a procedure. Start with what triggers it and who owns it.'},
+ {type:{f:'p2',s:'1. Lock the user and set the validity end date.\n2. Remove the user from firefighter assignments.\n3. After 30 days, remove roles. Keep the user record for audit.'},say:'Then the steps, in order. Lock first, because that is what stops access.'},
+ {type:{f:'p3',s:'Ticket number, lock timestamp, and the HR notice attached.'},say:'And the proof. If there is no proof, an auditor treats the step as not done. That is the end of unit two.'}]}
 ]};
 window.WD.days[36]=day;})();

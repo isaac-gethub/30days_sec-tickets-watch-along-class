@@ -1,50 +1,50 @@
-/* Module 2, Unit 12: Frameworks and Other Regimes. */
+/* Module 2, Unit 3: ABAP and Custom Code Authorization Checks. */
 (function(){window.WD=window.WD||{days:{}};
-var day={n:37,title:'Frameworks and Other Regimes',
+var LC=['Line','Code'];
+var day={n:37,title:'ABAP and Custom Code Authorization Checks',
 screens:{
- w1:{kind:'nw:grid',app:'Frameworks',when:'Five names you will hear',heading:'What each one is for',sel:false,cols:['Name','What it is','Who asks for it'],rows:[{v:['COSO','A framework for internal control over the whole company','SOX: you used it in module one']},{v:['COBIT','A framework for governing and managing IT','IT auditors and IT management']},{v:['ISO 27001','A standard for managing information security, which a company can be certified against','Customers and partners']},{v:['NIST Cybersecurity Framework','A way to organise cybersecurity work into functions','Boards, regulators, and many companies in the United States']},{v:['SOC 2','An assurance report on security and related criteria','Customers of service providers']}]},
- w2:{kind:'nw:grid',app:'NIST Cybersecurity Framework',when:'Six functions',heading:'Every control fits one of six verbs',sel:false,cols:['Function','Means','Thornfield example'],rows:[{v:['Govern','Set direction, roles and supplier rules','Security policy; supplier reviews']},{v:['Identify','Know your systems and risks','List of systems in scope']},{v:['Protect','Stop bad things happening','Access approval, leaver removal, change approval, backups']},{v:['Detect','Notice when something happens','Log review, monitoring']},{v:['Respond','Act on an incident','Incident procedure']},{v:['Recover','Get back to normal','Restore test']}]},
- w3:{kind:'xl:sheet',file:'M2_U12_Frameworks',tab:'Crosswalk',cols:['Thornfield control','SOX general control area','ISO 27001 topic','NIST function','Frameworks served'],rows:[['Leavers removed within 2 business days','Access','Access control','Protect',''],['Changes tested and approved','Change','Change management','Protect',''],['Daily backup, yearly restore test','Operations','Backup','Protect and Recover',''],['Security log reviewed weekly','Not a SOX key control','Logging and monitoring','Detect',''],['Supplier assurance report reviewed','Third party','Supplier relationships','Govern','']],stat:'One row for each control, one column for each framework'},
- w4:{kind:'nw:grid',app:'Test once, use many times',when:'Leaver control',heading:'One test, three audiences',sel:false,cols:['Audience','Asks for','Can your SOX test be reused?'],rows:[{v:['SOX external auditor','Leavers in the financial year','Yes: it is the SOX test']},{v:['ISO 27001 certification auditor','Evidence that access is removed when people leave','Yes, if the period and the systems match their scope']},{v:['A customer\'s security questionnaire','Do you remove leaver access promptly?','Yes: answer from the test result']}]},
- w5:{kind:'xl:sheet',file:'M2_U12_Frameworks',tab:'ISO gap check',cols:['ISO 27001 topic','Thornfield control exists?','Tested this year?','Gap?'],rows:[['Access control','Yes','Yes',''],['Change management','Yes','Yes',''],['Backup','Yes','Yes',''],['Security awareness training','No','No',''],['Physical security of the server room','Yes','No',''],['Supplier relationships','Yes','Yes','']],stat:'Thornfield is considering ISO 27001 certification'},
- w6:{kind:'nw:grid',app:'Other regimes',when:'Does it apply to Thornfield?',heading:'Three rule sets, and what triggers each',sel:false,cols:['Rule set','Applies when','Thornfield'],rows:[{v:['Payment card standard (PCI DSS)','You store, process or transmit card data','Web shop takes cards: find out whether card data touches Thornfield systems']},{v:['Privacy law','You hold personal data','Yes: employees, and web shop customers']},{v:['SOC 2','You provide a service and customers want assurance','No: Thornfield is not a service provider']}]},
- w7:{kind:'web:notes',app:'Your notebook',when:'End of the unit',heading:'What I can now tell a manager',areas:[{id:'z1',label:'How our SOX testing helps with ISO 27001',h:60},{id:'z2',label:'What ISO would need that SOX does not cover',h:50},{id:'z3',label:'One question to ask about the web shop',h:44}]}
+ m3good:{kind:'gui:alv',title:'ABAP Editor: display',heading:'Program ZFI_VENDOR_REPORT',cols:LC,rows:[{v:['10','REPORT zfi_vendor_report.']},{v:['20','PARAMETERS p_bukrs TYPE bukrs.']},{v:['30',"AUTHORITY-CHECK OBJECT 'F_LFA1_BUK'"]},{v:['40',"  ID 'BUKRS' FIELD p_bukrs"]},{v:['50',"  ID 'ACTVT' FIELD '03'."]},{v:['60','IF sy-subrc <> 0.']},{v:['70',"  MESSAGE 'No authorization for this company code' TYPE 'E'."]},{v:['80','ENDIF.']},{v:['90','SELECT * FROM lfb1 INTO TABLE lt_vendors WHERE bukrs = p_bukrs.']}]},
+ m3bad:{kind:'gui:alv',title:'ABAP Editor: display',heading:'Program ZMM_STOCK_ADJUST',cols:LC,rows:[{v:['10','REPORT zmm_stock_adjust.']},{v:['20','PARAMETERS: p_werks TYPE werks_d, p_matnr TYPE matnr, p_qty TYPE menge_d.']},{v:['30',"IF sy-uname = 'JSMITH'."],cls:'bad'},{v:['40','  lv_allowed = abap_true.'],cls:'bad'},{v:['50','ENDIF.']},{v:['60',"CALL FUNCTION 'BAPI_GOODSMVT_CREATE' ..."],cls:'bad'},{v:['70','COMMIT WORK.']}]},
+ m3se93:{kind:'gui:form',title:'Display Transaction',heading:'SE93: ZMM_STOCK_ADJ',top:[{id:'t1',label:'Transaction code',value:'ZMM_STOCK_ADJ'},{id:'t2',label:'Program',value:'ZMM_STOCK_ADJUST'},{id:'t3',label:'Authorization object',value:'(none)'},{id:'t4',label:'Created by',value:'JSMITH, 2019'}]},
+ m3su24:{kind:'gui:alv',title:'SU24',heading:'SU24: proposals for ZMM_STOCK_ADJ after maintenance',cols:['Object','Check','Proposal','Field values proposed'],rows:[{v:['M_MSEG_BWA','Check','Yes','Activity 01; movement types 701, 702']},{v:['M_MSEG_WWA','Check','Yes','Activity 01; plant left open for the derived role']},{v:['S_TCODE','Check','Added by the menu','ZMM_STOCK_ADJ']}]},
+ m3scan:{kind:'nw:grid',app:'Custom code scan',heading:'Custom programs that change data, checked for authority checks',sel:false,cols:['Program','Changes data','Authority check','Finding'],rows:[{v:['ZFI_VENDOR_REPORT','No, display','Yes','None']},{v:['ZMM_STOCK_ADJUST','Yes','No','High: no check, and a user name in the code'],cls:'bad'},{v:['ZSD_PRICE_UPLOAD','Yes','Yes, but result ignored','High: the check runs and nothing tests it'],cls:'bad'},{v:['ZHR_BIRTHDAY_LIST','No, display','No','Medium: personal data shown without a check'],cls:'bad'}]},
+ m3note:{kind:'web:notes',app:'Review note to the developer',heading:'ZMM_STOCK_ADJUST: what must change',when:'Facts, then the fix',areas:[{id:'n1',label:'What I found',h:60},{id:'n2',label:'What I need changed',h:80}]},
+ m3trace:{kind:'gui:alv',title:'Authorization trace',heading:'STAUTHTRACE: test user runs the corrected program',cols:['Object','Field','Value','Result'],rows:[{v:['S_TCODE','TCD','ZMM_STOCK_ADJ','Passed']},{v:['M_MSEG_BWA','BWART','701','Passed']},{v:['M_MSEG_WWA','WERKS','2000','Failed, as designed'],cls:'bad'}]}
 },
 pops:{},
 steps:[
-{title:'Five names you will hear',do:'Read the five frameworks. For each note what it is and who asks for it.',acts:[
- {go:'w1',say:'Unit twelve. In module one you worked with one framework, C O S O, for one law. Nearly half the controls adverts list others, and five names come up again and again.'},
- {hl:['r0'],say:'C O S O you know. It covers internal control across the whole company.'},
- {hl:['r1','r2'],say:'COBIT is about governing and managing IT. I S O twenty seven thousand and one is a security standard a company can be certified against, usually because customers ask.'},
- {hl:['r3','r4'],say:'The N I S T cybersecurity framework organises security work into functions. And a S O C two report, which you met in unit five, gives assurance to customers of a service provider.'}]},
-{title:'Six functions',do:'Read the six functions of the NIST Cybersecurity Framework with the Thornfield example of each.',acts:[
- {go:'w2',say:'Take one of them further, because it is simple and widely used. Six functions, six verbs.'},
- {hl:['r0','r1'],say:'Govern: set direction and rules. Identify: know your systems and risks.'},
- {hl:['r2'],say:'Protect: stop bad things happening. Most of what you tested in module one sits here.'},
- {hl:['r3','r4','r5'],say:'Detect, respond and recover: notice an incident, act on it, and get back to normal. SOX testing says little about these three. Remember that. It matters later in this unit.'}]},
-{title:'Build a crosswalk',do:'Open the Crosswalk tab. For each control read the matching area in each framework and count how many frameworks it serves.',acts:[
- {go:'w3',say:'The working tool is a crosswalk. One row for each control, one column for each framework.'},
- {hl:['B2','C2','D2'],say:'The leaver control is an access control under SOX, access control under the security standard, and protect under the cybersecurity framework. One control, three labels.'},
- {type:{f:'E2',s:'=COUNTA(B2:D2)-COUNTIF(B2:D2,"Not a SOX key control")'},say:'Count the frameworks each control serves.'},
- {fill:{E2:'3',E3:'3',E4:'3',E5:'2',E6:'3'},hl:['E5','B5'],say:'Four controls serve all three. The weekly log review serves two. It is not a SOX key control, but the other frameworks expect it. A control can matter even when SOX does not ask for it.'}]},
-{title:'Test once, use many times',do:'Read the three audiences for the leaver control. Note when your SOX test can be reused.',acts:[
- {go:'w4',say:'Why bother? Because you can test once and use the result many times.'},
- {hl:['r0'],say:'Your leaver test was done for the SOX auditor.'},
- {hl:['r1'],say:'A certification auditor wants evidence that access is removed when people leave. The same test serves, if the period and the systems match their scope. Check that before you offer it.'},
- {hl:['r2'],say:'And a customer\'s security questionnaire asks the same question. Answer from the test result. Companies waste a great deal of effort testing the same control three times for three audiences.'}]},
-{title:'Find what SOX does not cover',do:'Open the ISO gap check tab. For each topic decide whether there is a gap: no control, or a control that was not tested.',acts:[
- {go:'w5',say:'Thornfield is considering certification. What would be missing?'},
- {type:{f:'D2',s:'=IF(B2="No","No control",IF(C2="No","Not tested","None"))'},say:'No control, or a control nobody tested.'},
- {fill:{D2:'None',D3:'None',D4:'None',D5:'No control',D6:'Not tested',D7:'None'},hl:['D5'],say:'Security awareness training. There is no control at all.'},
- {hl:['D6'],say:'Physical security of the server room. A control exists, but it has never been tested, because SOX did not ask. The areas you tested for SOX are strong. The gaps are where SOX never looked.'}]},
-{title:'Other rule sets',do:'Read the three other rule sets. For each note what triggers it and whether it applies to Thornfield.',acts:[
- {go:'w6',say:'Three more rule sets, each with a trigger.'},
- {hl:['r0'],say:'The payment card standard applies if you store, process or transmit card data. The web shop takes cards. The question is whether card data ever touches Thornfield\'s own systems, or goes straight to a payment company.'},
- {hl:['r1'],say:'Privacy law applies wherever you hold personal data. Employees, and now web shop customers.'},
- {hl:['r2'],say:'And a S O C two report is for service providers. Thornfield is not one. Knowing what does not apply is as useful as knowing what does.'}]},
-{title:'Tell a manager',do:'Write three short notes a manager could use: how SOX testing helps with ISO 27001, what is missing, and one question about the web shop.',acts:[
- {go:'w7',type:{f:'z1',s:'Access, change, backup and supplier controls are already tested each year. That evidence can be reused if the scope matches.'},say:'Write what you can now tell a manager. How the SOX work helps.'},
- {type:{f:'z2',s:'Security awareness training does not exist. Physical security of the server room has never been tested. Detection and incident response are thin.'},say:'What is missing.'},
- {type:{f:'z3',s:'Does card data ever reach our systems, or does the payment company handle all of it?'},say:'And the one question to ask about the web shop. You do not need to be an expert in every framework. You need to place a control, and to see a gap. That is the end of unit twelve.'}]}
+{title:'Read a correct authority check',do:'Open ZFI_VENDOR_REPORT in display. Find the AUTHORITY-CHECK statement. Note the object, the fields, and what the program does when the check fails.',acts:[
+ {go:'m3good',say:'Unit three. You do not need to write programs, but a senior consultant must be able to read one check in the code. Here is a correct one.'},
+ {hl:['r2','r3','r4'],say:'This is the authority check. It names an object, then the fields. Company code from the screen, and activity zero three, which means display.'},
+ {hl:['r5','r6','r7'],say:'Then the result is tested. If the return code is not zero, the program stops with a message. Zero means passed. Anything else means failed.'},
+ {hl:['r8'],say:'Only after that does the program read the data. Check first, then act. That is the pattern to look for.'}]},
+{title:'Find a program with no check',do:'Open ZMM_STOCK_ADJUST. Look for an AUTHORITY-CHECK before the data change. Note what the program uses instead.',acts:[
+ {go:'m3bad',say:'Now a custom program that changes stock. Look for the authority check.'},
+ {hl:['r5'],say:'This line posts a goods movement. It changes stock quantities. And there is no authority check anywhere before it.'},
+ {hl:['r2','r3'],say:'Instead, the program tests a user name. One named person is allowed. No role controls this, no review will see it, and that person may have left the company.'},
+ {hl:['r5'],say:'Anyone who can start this program can change stock in any plant. That is the finding.'}]},
+{title:'Check the transaction in SE93',do:'Display transaction ZMM_STOCK_ADJ in SE93. Note the program behind it and whether an authorization object is assigned.',acts:[
+ {go:'m3se93',say:'How do people reach the program? Through a custom transaction. Display it in S E ninety-three.'},
+ {hl:['t2'],say:'The transaction starts the program we just read.'},
+ {hl:['t3'],say:'No authorization object is assigned. The system still checks that the user may start the transaction code itself, but nothing more.'},
+ {hl:['t4'],say:'It was created in two thousand nineteen. Old custom code is where most of these gaps live.'}]},
+{title:'Scan the other custom programs',do:'Read the custom code scan. For each program, note whether it changes data, whether it has an authority check, and the finding.',acts:[
+ {go:'m3scan',say:'One bad program usually means more. Here is a scan of custom programs.'},
+ {hl:['r1'],say:'Our stock program. High, as we saw.'},
+ {hl:['r2'],say:'This one has an authority check, but the result is never tested. The check runs, fails, and the program carries on. That is as bad as no check.'},
+ {hl:['r3'],say:'And this one only displays data, but it is personal data. Display without a check can still be a finding.'},
+ {hl:['r0'],say:'Record the clean one too. Your scan must show what you checked, not only what failed.'}]},
+{title:'Write the review note',do:'Write the review note to the developer for ZMM_STOCK_ADJUST: what you found, as facts, and what you need changed.',acts:[
+ {go:'m3note',type:{f:'n1',s:'No AUTHORITY-CHECK before the goods movement. Access is decided by a user name in line 30.'},say:'Write to the developer. Start with facts, with line numbers. No blame.'},
+ {type:{f:'n2',s:'1. Remove the user name test.\n2. Add checks on M_MSEG_BWA (movement type) and M_MSEG_WWA (plant) and stop if either fails.\n3. Tell me when it is in S4D so I can maintain SU24.'},say:'Then say exactly what you need. Name the objects. A developer cannot guess which objects security wants.'}]},
+{title:'Maintain SU24 for the transaction',do:'After the developer adds the checks, maintain SU24 for ZMM_STOCK_ADJ so that PFCG proposes the objects when the transaction is added to a role.',acts:[
+ {go:'m3su24',say:'The code is fixed. Now do your part in S U twenty-four, so role builders get the right proposals.'},
+ {hl:['r0'],say:'The movement type object, with the two movement types this program posts.'},
+ {hl:['r1'],say:'The plant object. Leave the plant open here. The derived role will fill it for each site.'},
+ {hl:['r2'],say:'When someone adds this transaction to a role menu, PFCG now pulls these objects in. Without this step, builders add them by hand, and get them wrong.'}]},
+{title:'Prove it with a trace',do:'Run STAUTHTRACE while a test user for plant 1000 runs the corrected program for plant 2000. Confirm the program now stops.',acts:[
+ {go:'m3trace',say:'Last, prove it. A test user for plant one thousand tries plant two thousand, with the trace on.'},
+ {hl:['r0','r1'],say:'The transaction check and the movement type check pass.'},
+ {hl:['r2'],say:'The plant check fails, and the program stops. A failure here is the result you wanted. Save the trace as evidence. That is the end of unit three.'}]}
 ]};
 window.WD.days[37]=day;})();

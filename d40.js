@@ -1,50 +1,50 @@
-/* Module 2, Unit 15: Running a SOX Programme. */
+/* Module 2, Unit 6: GRC Process Control. */
 (function(){window.WD=window.WD||{days:{}};
-var day={n:40,title:'Running a SOX Programme',
+var G='NetWeaver Business Client · GRC Process Control',FV=['Field','Value'];
+var day={n:40,title:'GRC Process Control',
 screens:{
- r1:{kind:'nw:grid',app:'SOX calendar',when:'Thornfield, year ending 31.12.2026',heading:'The year, as the person running it sees it',sel:false,cols:['When','Phase','Output'],rows:[{v:['January to March','Scope and plan','Scoping memo; test plan; request list']},{v:['April to June','Walkthroughs','Each key control confirmed, with its design']},{v:['July to September','Interim testing','Results for the first nine months']},{v:['October to November','Fix and retest','Deficiencies remediated and retested']},{v:['December to January','Roll-forward','Results brought up to the year end']},{v:['February','Conclude and report','Deficiency evaluation; report to the audit committee']}]},
- r2:{kind:'xl:sheet',file:'M2_U15_Programme',tab:'Tracker',cols:['Area','Key controls','Tested at interim','Share complete','Tester'],rows:[['Access','14','14','','Dana'],['Change','9','6','','Tomas'],['Operations','5','5','','Tomas'],['Application controls','8','4','','Dana'],['Third party','3','3','','You']],stat:'Status at 30.09.2026'},
- r3:{kind:'xl:sheet',file:'M2_U15_Programme',tab:'Roll-forward',cols:['Control','Interim result','Changed since interim?','Roll-forward approach'],rows:[['AC-01 New users approved','No exceptions','No',''],['AC-02 Leavers removed','Exception','No',''],['CM-01 Changes approved','No exceptions','Yes: new ticket tool in November',''],['OP-01 Backups monitored','No exceptions','No',''],['APP-03 Invoice matching','No exceptions','Yes: system release in October','']],stat:'Interim covered January to September. Year end is 31 December'},
- r4:{kind:'nw:grid',app:'Deficiency log',when:'After interim testing',heading:'Five deficiencies, looked at together',sel:false,cols:['No.','Area','Deficiency','Compensating control'],rows:[{v:['D-01','Access, ERP','2 leavers kept access; one logged on after leaving','None']},{v:['D-02','Access, ERP','2 emergency access logs not reviewed','None']},{v:['D-03','Access, ERP','Mitigating control MC-014 missed in 2 months','None']},{v:['D-04','Application','Invoice tolerance raised for a week without approval','Monthly review of large invoices']},{v:['D-05','Third party','No review of access to the payroll portal','Payroll register reviewed monthly']}]},
- r5:{kind:'nw:grid',app:'Evaluation',when:'D-01, D-02 and D-03 together',heading:'Three questions for a group of deficiencies',sel:false,cols:['Question','Answer for the three access deficiencies'],rows:[{v:['Do they share a cause or an area?','Yes: all three are access to the ERP system']},{v:['Could they together let an error or fraud reach the accounts?','Possibly: unremoved, unreviewed and unmitigated access in the system that holds the ledger']},{v:['Does another control reduce the risk?','None identified so far']},{v:['Your proposal','Evaluate the three as one, and as more serious than any one alone'],cls:'bad'},{v:['Who decides the level','Management, and then the external auditor: not the tester']}]},
- r6:{kind:'nw:grid',app:'External auditor',when:'Weekly meeting, standing agenda',heading:'Working with the external auditor',sel:false,cols:['Item','What you bring','Why'],rows:[{v:['Requests outstanding','The tracker, with dates','Nothing waits unseen']},{v:['Results since last week','Completed tests, with exceptions','The auditor hears about exceptions from you first']},{v:['Tests the auditor will reuse','Workpapers that meet the evidence standard','Reuse saves the company time and fees']},{v:['Deficiencies','The log, with your proposed evaluation','Differences of view are settled early, not in February']}]},
- r7:{kind:'web:notes',app:'Audit committee paper',when:'October meeting',heading:'SOX programme status',areas:[{id:'h1',label:'Progress',h:44},{id:'h2',label:'Deficiencies',h:60},{id:'h3',label:'What happens next',h:50}]}
+ m6md:{kind:'nw:grid',app:G,sys:'GQP',heading:'Master data: how one control is placed',sel:false,cols:['Level','Example','Meaning'],rows:[{v:['Organization','Halden UK','Where the control operates']},{v:['Process','Procure to pay','The business process']},{v:['Subprocess','Invoice processing','The part of the process']},{v:['Control','C-P2P-07 Three-way match','What is done to reduce the risk']},{v:['Risk','Payment for goods not received','What could go wrong']},{v:['Regulation','SOX','Why the control is in scope']}]},
+ m6ctl:{kind:'nw:grid',app:G,sys:'GQP',heading:'Control C-P2P-07: attributes',sel:false,cols:FV,rows:[{v:['Description','The system blocks an invoice for payment unless order, goods receipt and invoice agree within tolerance.']},{v:['Automation','Automated']},{v:['Nature','Preventive']},{v:['Key control','Yes']},{v:['Frequency','Every transaction']},{v:['Control owner','A. Rahman, accounts payable manager']},{v:['Testing','Automated monitoring, weekly; manual test of effectiveness, yearly']}]},
+ m6role:{kind:'nw:grid',app:G,sys:'GQP',heading:'Who may act: roles assigned at each level',sel:false,cols:['Role','Assigned at','Person','Status'],rows:[{v:['Subprocess owner','Halden UK, Invoice processing','L. Chen','Assigned']},{v:['Control owner','Control C-P2P-07','A. Rahman','Assigned']},{v:['Tester','Halden UK','(nobody)','Missing: test tasks have no recipient'],cls:'bad'},{v:['Internal control manager','Corporate','D. Mensah','Assigned']}]},
+ m6plan:{kind:'nw:grid',app:G,sys:'GQP',heading:'Planner: plan a test of effectiveness',sel:false,cols:FV,rows:[{v:['Plan name','Halden UK P2P test of effectiveness 2026']},{v:['Activity','Perform manual test of effectiveness']},{v:['Period','Year 2026']},{v:['Organization','Halden UK']},{v:['Due date','19.12.2026']},{v:['Recipient','The tester assigned at Halden UK']}]},
+ m6test:{kind:'nw:grid',app:G,sys:'GQP',heading:'Manual test: C-P2P-07, sample of 25 invoices',sel:false,cols:['Test step','Result'],rows:[{v:['1. Select 25 paid invoices from the period','Done, sample attached']},{v:['2. For each, agree order, goods receipt and invoice','24 agree']},{v:['3. Check that any mismatch was blocked','1 invoice paid with no goods receipt'],cls:'bad'},{v:['Overall rating','Failed: issue created'],cls:'bad'}]},
+ m6ccm:{kind:'nw:grid',app:G,sys:'GQP',heading:'Automated monitoring: invoice tolerance settings',sel:false,cols:['Part','Set-up','Result this week'],rows:[{v:['Data source','Tolerance limits for invoice verification, read from S4P','Read successfully']},{v:['Business rule','Deficiency if the price tolerance is above 5 percent','Evaluated']},{v:['Job','Weekly, Monday 06:00','Finished']},{v:['Finding','Company code 2000: tolerance changed to 25 percent on 01.12.2026','Deficiency, high'],cls:'bad'}]},
+ m6iss:{kind:'nw:grid',app:G,sys:'GQP',heading:'Issue and remediation plan',sel:false,cols:FV,rows:[{v:['Issue','Tolerance raised to 25 percent in company code 2000; one invoice paid without goods receipt']},{v:['Priority','High']},{v:['Issue owner','A. Rahman, control owner']},{v:['Remediation plan','Reset tolerance to 5 percent; restrict the configuration transaction; review payments since 01.12.2026']},{v:['Due date','12.12.2026']},{v:['Status','In progress']}]},
+ m6note:{kind:'web:notes',app:'Your notebook',heading:'Process Control: your part as the security consultant',when:'End of the unit',areas:[{id:'c1',label:'What I set up and support',h:70},{id:'c2',label:'What I do not decide',h:50}]}
 },
 pops:{},
 steps:[
-{title:'The year as its owner sees it',do:'Read the SOX calendar. For each phase note when it happens and what it must produce.',acts:[
- {go:'r1',say:'Unit fifteen. In module one you learned the twelve phases as a tester. Two thirds of the controls adverts read for this course want someone who can coordinate the programme. From that seat, the year is six blocks, each with an output and a date.'},
- {hl:['r0','r1'],say:'Scope and plan in the first quarter. Walkthroughs in the second.'},
- {hl:['r2','r3'],say:'Interim testing by the end of September, so there is time to fix and retest what fails.'},
- {hl:['r4','r5'],say:'Then the roll forward to the year end, and the conclusion. Work that slips out of its block lands in February, when there is no time left.'}]},
-{title:'Track the test plan',do:'Open the Tracker tab. Work out the share of key controls tested at interim in each area.',acts:[
- {go:'r2',say:'It is the thirtieth of September. Where are we?'},
- {type:{f:'D2',s:'=C2/B2'},say:'Tested, divided by key controls.'},
- {fill:{D2:'100%',D3:'67%',D4:'100%',D5:'50%',D6:'100%'},hl:['D3','D5'],say:'Access, operations and third party are complete. Change is at two thirds, and application controls at half.'},
- {hl:['E3','E5'],say:'Two different testers, so it is not one person falling behind. Ask each what is blocking them, today. In unit seven the answer was an overdue request.'}]},
-{title:'Plan the roll-forward',do:'Open the Roll-forward tab. For each control decide the approach for October to December from the interim result and whether anything changed.',acts:[
- {go:'r3',say:'Interim testing covered nine months. The year has twelve. The roll forward covers the gap.'},
- {type:{f:'D2',s:'=IF(OR(B2="Exception",LEFT(C2,3)="Yes"),"Retest with a sample","Enquire and confirm")'},say:'If the control had an exception, or something changed, test it again with a sample. If not, a lighter update is enough.'},
- {fill:{D2:'Enquire and confirm',D3:'Retest with a sample',D4:'Retest with a sample',D5:'Enquire and confirm',D6:'Retest with a sample'},hl:['D3'],say:'The leaver control had an exception. Retest it after the fix.'},
- {hl:['D4','D6'],say:'Change approval moved to a new ticket tool in November, and a system release in October touched invoice matching. Both changed, so both are retested. A control that passed in September tells you nothing about a process that was replaced in November.'}]},
-{title:'Look at deficiencies together',do:'Read the deficiency log. Note the area of each and whether a compensating control exists.',acts:[
- {go:'r4',say:'The deficiency log. A tester sees one finding at a time. The person running the programme looks at them together.'},
- {hl:['r3','r4'],say:'Two have a compensating control: another control that would catch the error.'},
- {hl:['r0','r1','r2'],say:'Three have none. And look at the area. All three are access to the same system. Leavers not removed, emergency logs not reviewed, a mitigating control missed. Each is small. Together they say something about how access is managed.'}]},
-{title:'Evaluate a group',do:'Read the three evaluation questions for the access deficiencies. Note your proposal and who decides the level.',acts:[
- {go:'r5',say:'Three questions for a group of deficiencies.'},
- {hl:['r0','r1'],say:'Do they share a cause or an area? Yes. Could they together let an error or fraud reach the accounts? Possibly, because this system holds the ledger.'},
- {hl:['r2'],say:'Does another control reduce the risk? None found so far.'},
- {hl:['r3'],say:'So your proposal is to evaluate the three as one, and as more serious than any one alone.'},
- {hl:['r4'],say:'A proposal. The level is decided by management, and then by the external auditor. Your job is to make sure the three are seen together, with the evidence, in good time.'}]},
-{title:'Work with the external auditor',do:'Read the standing agenda for the weekly meeting with the external auditor. Note what you bring to each item and why.',acts:[
- {go:'r6',say:'Much of this job is working with the external auditor. Meet every week, with a fixed agenda.'},
- {hl:['r0','r1'],say:'Outstanding requests, with dates. And results since last week. The auditor should hear about an exception from you, before finding it.'},
- {hl:['r2'],say:'Tests the auditor will reuse. If your workpapers meet the evidence standard, the auditor can rely on them, and does less work of their own. That is where your standard of evidence saves the company money.'},
- {hl:['r3'],say:'And deficiencies, with your proposed evaluation. Disagreements settled in October are a discussion. In February they are a crisis.'}]},
-{title:'Report to the audit committee',do:'Write the status for the audit committee: progress, deficiencies, and what happens next.',acts:[
- {go:'r7',type:{f:'h1',s:'32 of 39 key controls tested at interim. Change and application controls will complete in October.'},say:'Write the status for the audit committee. Progress, with numbers.'},
- {type:{f:'h2',s:'5 deficiencies. Three concern access to the ERP system and are being evaluated together; no compensating control has been identified.'},say:'Deficiencies. Say plainly that three are being looked at together. A committee must never be surprised later.'},
- {type:{f:'h3',s:'Fixes by 30 November; retest and roll-forward in December and January; conclusion in February.'},say:'And what happens next, with dates. That is the end of unit fifteen.'}]}
+{title:'How a control is placed',do:'Read the master data chain for one control: organization, process, subprocess, control, risk and regulation.',acts:[
+ {go:'m6md',say:'Unit six. Process control is a different product from access control. It does not manage access. It documents controls, tests them, and tracks what fails.'},
+ {hl:['r0','r1','r2'],say:'Everything hangs on master data. An organization, a process, and a subprocess.'},
+ {hl:['r3','r4'],say:'Under the subprocess sits the control, linked to the risk it reduces. Here, the three way match, against paying for goods that never arrived.'},
+ {hl:['r5'],say:'And a regulation, which says why the control is in scope. Get this chain wrong, and every report built on it is wrong.'}]},
+{title:'Read the control',do:'Open control C-P2P-07. Note whether it is automated or manual, preventive or detective, its owner and how it is tested.',acts:[
+ {go:'m6ctl',say:'Open the control. These attributes drive how it is tested.'},
+ {hl:['r1','r2'],say:'Automated, and preventive. The system itself stops the wrong payment before it happens.'},
+ {hl:['r3','r5'],say:'It is a key control, and it has a named owner. A control with no owner is tested by nobody.'},
+ {hl:['r6'],say:'Two kinds of testing. Automated monitoring every week, and a manual test once a year.'}]},
+{title:'Check who may act',do:'Open the role assignments. Process Control assigns roles at a level of the master data, not system-wide. Find the missing assignment.',acts:[
+ {go:'m6role',say:'This is where your security skills come in. Roles in process control are assigned at a level of the master data, to a person.'},
+ {hl:['r0','r1'],say:'A subprocess owner at the subprocess. A control owner at the control. Each can act only on their own piece.'},
+ {hl:['r2'],say:'And here is a gap. No tester is assigned for this organization. Test tasks will be created, and go to nobody. This is the most common support ticket in process control.'},
+ {hl:['r3'],say:'The internal control manager sits at corporate level and sees everything. Assign this one sparingly.'}]},
+{title:'Plan a test',do:'Open the Planner. Read the plan for the yearly test of effectiveness: activity, period, organization, due date and recipient.',acts:[
+ {go:'m6plan',say:'Tests do not start by themselves. The planner schedules them.'},
+ {hl:['r1','r2','r3'],say:'An activity, a period, and an organization. This plan creates a manual test task for every control in scope.'},
+ {hl:['r4','r5'],say:'With a due date, and a recipient taken from the role assignments. Now you see why the missing tester matters.'}]},
+{title:'Read a manual test',do:'Open the manual test for the control. Follow the test steps, find the exception and read the overall rating.',acts:[
+ {go:'m6test',say:'Once a tester is assigned, the task arrives in their inbox. Here is the completed test.'},
+ {hl:['r0','r1'],say:'A sample of twenty five paid invoices. Twenty four agree with the order and the goods receipt.'},
+ {hl:['r2','r3'],say:'One was paid with no goods receipt. The control failed, and the system creates an issue automatically.'}]},
+{title:'Read automated monitoring',do:'Open the automated monitoring result. Note the data source, the business rule, the job and the finding.',acts:[
+ {go:'m6ccm',say:'How did that invoice get through an automated control? The weekly monitoring answers it.'},
+ {hl:['r0','r1'],say:'A data source reads the tolerance settings from production. A business rule says anything above five percent is a deficiency.'},
+ {hl:['r2','r3'],say:'This week it found one. In one company code the tolerance was changed to twenty five percent. The control was switched off by a configuration change.'}]},
+{title:'Follow the issue to a fix',do:'Open the issue and its remediation plan. Note the owner, the plan and the due date. Then write your own part in your notebook.',acts:[
+ {go:'m6iss',say:'Both results meet in one issue, with an owner, a remediation plan and a due date.'},
+ {hl:['r3'],say:'Look at the plan. Restrict the configuration transaction. That part comes back to you, as a role change.'},
+ {go:'m6note',type:{f:'c1',s:'Role assignments at each master data level, connectors and data sources for monitoring, and access to configuration that can switch a control off.'},say:'Write your part. You set up who may act, you keep the monitoring connected, and you protect the configuration.'},
+ {type:{f:'c2',s:'Whether a control passes, how serious a deficiency is, and when an issue is closed. Those belong to the control owner and internal control.'},say:'And what you do not decide. You run the tool. The business owns the result. That is the end of unit six.'}]}
 ]};
 window.WD.days[40]=day;})();

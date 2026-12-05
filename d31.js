@@ -1,37 +1,50 @@
-(function(){window.WD=window.WD||{days:{}};var TX=function(a,b,c,d){return window.SIM.tx(a,b,c,d)};
-var day={n:31,title:'ECC to S/4HANA Security Migration',
+/* Module 2, Unit 6: SAP GRC from the Controls Seat. */
+(function(){window.WD=window.WD||{days:{}};
+var day={n:31,title:'SAP GRC from the Controls Seat',
 screens:{
- a1list:{kind:'nw:grid',app:'Simplification items',heading:'Sorted into three piles',sel:false,cols:['Item','Pile','Touches security'],rows:[{v:['Customer and vendor master','Replaced by Business Partner','Yes, roles and SoD']},{v:['Classic vendor creation','Removed, redirected','Yes']},{v:['Credit management','Replaced by a new component','Yes, authorization checks changed']},{v:['Report layout change','Replaced','No']}]},
- a1imp:{kind:'nw:grid',app:'Impact list',heading:'Role, changed item, users holding it',sel:false,cols:['Role','Changed item','Users'],rows:[{v:['Z_FI_VENDOR_MAINT','XK01, XK02 replaced by BP','14']},{v:['Z_SD_CUSTOMER_MAINT','XD01, XD02 replaced by BP','22']},{v:['Z_FI_REPORTS','No change','60']}]},
- a1bp:{kind:'gui:alv',title:'Business Partner',heading:'Roles that must grant transaction BP',cols:['Role','Grants BP','BP role and grouping'],rows:[{v:['Z_FI_VENDOR_MAINT','No, rebuild','Supplier, grouping to be set'],cls:'bad'},{v:['Z_SD_CUSTOMER_MAINT','No, rebuild','Customer, grouping to be set'],cls:'bad'}]},
- a1fiori:{kind:'nw:grid',app:'Fiori Apps Library',heading:'A Fiori app needs three things',sel:false,cols:['Need','For the app Manage Business Partner'],rows:[{v:['Role with catalog and group','SAP_BR_AP_MANAGER style catalog in the role']},{v:['OData service','Active, authorized']},{v:['Back-end authorizations','The objects the app calls']}]},
- a1su25:{kind:'gui:alv',title:'Customizing: SU25',heading:'SU25: update proposals, then regenerate roles',cols:['Step','Status'],rows:[{v:['Initial fill of SU24 proposals','Done']},{v:['Adjust against the new release','Done']},{v:['Regenerate and test roles','Next']}]},
- a1grc:{kind:'nw:grid',app:'NetWeaver Business Client · GRC',sys:'GQP',heading:'Risk analysis on the new role before go-live',sel:false,cols:['Role','Check','Result'],rows:[{v:['Z_FI_VENDOR_BP','Business Partner in the ruleset','Added']},{v:['Z_FI_VENDOR_BP and Z_FI_PAY','Create vendor and pay','Conflict found, mitigate before access'],cls:'bad'},{v:['Firefighter roles','New transactions present','Checked']}]},
- a1trace:{kind:'gui:alv',title:'Authorization trace',heading:'STAUTHTRACE for the test user',cols:['Object','Field','Value','Result'],rows:[{v:['F_LFA1_BUK','BUKRS','1000','Missing'],cls:'bad'}]}
+ g1:{kind:'nw:grid',app:'GRC tools',when:'What a tester takes from each',heading:'Two SAP tools, and the evidence they give you',sel:false,cols:['Tool','Part','Evidence you use'],rows:[{v:['Access Control','Risk analysis','Who holds conflicting or critical access']},{v:['Access Control','Mitigating controls','Which conflicts are accepted, with which control and until when']},{v:['Access Control','Emergency access','Each emergency session, its log and its review']},{v:['Access Control','Access review','Who reviewed which user, and what they decided']},{v:['Process Control','Control testing','Control descriptions, test results and open issues']}]},
+ g2:{kind:'nw:grid',app:'Report header',when:'Segregation of duties report, as received',heading:'Before you read a single line: can the report be trusted?',sel:false,cols:['Item','On the report','Assessment'],rows:[{v:['Run on','03.12.2026, by the security team','Good']},{v:['System','ERP production','Good']},{v:['Users included','All active dialog users','Good']},{v:['User and role data last refreshed','11.11.2026','Three weeks old'],cls:'bad'},{v:['Rule set last updated','2023, before the move to the new system','May miss new ways of working'],cls:'bad'}]},
+ g3:{kind:'xl:sheet',file:'M2_U06_GRC',tab:'SoD report',cols:['User','Risk','Level','Mitigating control','Valid to','Status'],rows:[['U611','Maintain supplier and pay','High','MC-014','2027-03-31',''],['U612','Maintain supplier and pay','High','','',''],['U613','Create order and receive goods','Medium','MC-020','2026-09-30',''],['U614','Post journal and open periods','High','MC-031','2027-06-30',''],['U615','Create order and receive goods','Medium','','',''],['U616','Maintain supplier and pay','High','MC-014','2027-03-31','']],stat:'6 users with a conflict. Today is 2026-12-05'},
+ g4:{kind:'xl:sheet',file:'M2_U06_GRC',tab:'MC-014 test',cols:['Month','Review done on','Reviewer','Users reviewed','Result'],rows:[['2026-06','2026-07-04','A.Reyes','U611, U616',''],['2026-07','2026-08-05','A.Reyes','U611, U616',''],['2026-08','','','',''],['2026-09','2026-10-06','A.Reyes','U611, U616',''],['2026-10','2026-11-03','U611','U611, U616',''],['2026-11','2026-12-02','A.Reyes','U611, U616','']],stat:'MC-014: monthly independent review of payments to suppliers changed by these users'},
+ g5:{kind:'xl:sheet',file:'M2_U06_GRC',tab:'Emergency access',cols:['Session','Used on','Log reviewed on','Working days','Result'],rows:[['E-201','2026-10-05','2026-10-07','',''],['E-202','2026-10-19','2026-10-30','',''],['E-203','2026-11-02','2026-11-04','',''],['E-204','2026-11-16','','',''],['E-205','2026-11-23','2026-11-26','','']],stat:'Rule: each log reviewed within 5 working days'},
+ g6:{kind:'nw:grid',app:'Process Control',when:'Status of control testing, 2026',heading:'What Process Control shows for the ERP system',sel:false,cols:['Status','Controls','What it means for you'],rows:[{v:['Tested, effective','30','Read a few to learn what good evidence looks like here']},{v:['Tested, deficient','5','Each has an issue and an owner: follow them']},{v:['Test overdue','7','Tasks sitting in a tester\'s inbox'],cls:'bad'},{v:['Total','42','']}]},
+ g7:{kind:'web:notes',app:'Workpaper',when:'Conclusions',heading:'Evidence from the GRC tools',areas:[{id:'w1',label:'Can I rely on the SoD report?',h:50},{id:'w2',label:'Conflicts',h:50},{id:'w3',label:'Mitigating control MC-014',h:50},{id:'w4',label:'Emergency access',h:40}]}
 },
 pops:{},
 steps:[
-{title:'Learn what SAP says changed',do:'Read the simplification list. Sort the items into three piles: removed, replaced, and changed authorization checks. Ask the project team for the readiness check output.',acts:[{go:'a1list',say:'Add on one. A move from the old SAP suite to S slash four hana, seen through security. First, learn what SAP says has changed.'},
- {hl:['r0','r1','r2'],say:'Items that touch security: replaced transactions, removed ones, and changed authorization checks. Sort them into three piles.'},
- {hl:['r3'],say:'Items that do not touch security can be set aside. Ask the project team for the readiness check, it saves weeks of guessing.'}]},
-{title:'Find the affected roles',do:'Use usage data from the old system to find the transactions people really run. List which roles contain replaced or removed transactions: role, changed item, number of users.',acts:[{go:'a1imp',say:'Compare what people actually run with what was replaced.'},
- {hl:['r0','r1'],say:'These roles contain replaced transactions, and fourteen and twenty two people hold them. That is your impact list.'},
- {hl:['r2'],say:'A role with no changed items needs no work. Ignore transactions nobody uses, and focus on what people use daily.'}]},
-{title:'Business Partner',do:'Customers and vendors become Business Partners. Review and rebuild roles so they grant the Business Partner transaction with the right business partner roles and groupings. Update the segregation of duties rules.',acts:[{go:'a1bp',say:'Customers and vendors are now maintained as business partners. One party can be both.'},
- {hl:['r0','r1'],say:'These roles still grant the old transactions. Rebuild them to grant the business partner transaction, with the right partner role and grouping.'},
- {say:'Update the segregation of duties rules too. Creating a vendor and paying it is still the classic fraud risk.'}]},
-{title:'Fiori becomes the way in',do:'For each app, use the Fiori Apps Library to find its catalog, its service, and its back end authorizations.',acts:[{go:'a1fiori',say:'Users can still run many classic transactions, but the direction is Fiori apps.'},
- {hl:['r0'],say:'First, a role that contains the catalog and group, so the tile appears.'},
- {hl:['r1','r2'],say:'Second, the O Data service activated and authorized. Third, the back end authorizations the app calls. Embedded deployment keeps the Fiori and back end work in one system.'}]},
-{title:'Rebuild or adjust the roles',do:'After conversion, update the authorization defaults with SU25 and regenerate the roles. In a new implementation, start from the delivered business roles and trim.',acts:[{go:'easy',say:'After a conversion, roles come across, but they are not guaranteed to be right.'}].concat(TX('SU25','a1su25'),[
- {hl:['r0','r1'],say:'Update the S U twenty four proposals, then regenerate and test the roles.'},
- {say:'In a new implementation, rebuild from the delivered S A P B R business roles and trim. Whichever route: change in development, test with real users, transport, and keep evidence.'}])},
-{title:'Update the GRC risk rules',do:'Check the SoD ruleset includes the Business Partner transaction and replacement Fiori apps. Run risk analysis on the new roles before go live. Check the firefighter roles.',acts:[{go:'a1grc',say:'Risk analysis only works if the rules know the new transactions.'},
- {hl:['r0'],say:'The ruleset now includes the business partner transaction.'},
- {hl:['r1'],say:'Run risk analysis on the new roles before go live. This conflict is fixed or mitigated before users have the access, not after.'},
- {hl:['r2'],say:'And check that the firefighter roles contain the new transactions the support team will need.'}]},
-{title:'Test, cut over and support',do:'Test in quality with named test users. Use STAUTHTRACE and SU53 to find gaps. Fix in the role. At cutover run hypercare. Never hand out a super role.',acts:[{go:'a1trace',say:'Test in the quality system with named users who carry the real roles.'},
- {hl:['r0'],say:'The trace shows the missing authorization quickly. Fix it in the role, not by adding broad access.'},
- {say:'At cutover, expect a rush of access denied calls. Run hypercare: a short period with a team grouping failures and fixing the common cause once. Never hand out a super role to stop the calls.'}]}
+{title:'What each tool gives a tester',do:'Read the list of GRC tool parts and the evidence a controls tester takes from each.',acts:[
+ {go:'g1',say:'Unit six. In module one your data arrived as files, and you tested in Excel. In many companies the same information sits in SAP\'s governance tools, and nearly every controls advert that mentions SAP names them. You do not configure these tools. You read what they produce, as evidence.'},
+ {hl:['r0','r1'],say:'Access control tells you who holds conflicting access, and which conflicts the company has accepted with a mitigating control.'},
+ {hl:['r2','r3'],say:'It also holds every emergency access session with its log, and the results of the access review.'},
+ {hl:['r4'],say:'Process control holds the controls themselves, their test results and open issues.'}]},
+{title:'Check the report before you read it',do:'Read the header of the SoD report. Check when it was run, on which system, which users it covers, how fresh its data is and when its rules were last updated.',acts:[
+ {go:'g2',say:'A report from a governance tool is still a system report. Before you read a line, ask whether it can be trusted. You learned this for key reports in unit three.'},
+ {hl:['r0','r1','r2'],say:'Run two days ago, on production, for all active users. Good.'},
+ {hl:['r3'],say:'But the tool works on a copy of user and role data, and that copy was last refreshed three weeks ago. Access granted since then is not in this report.'},
+ {hl:['r4'],say:'And the rules were last updated before the company moved to the new system. From unit four you know what that can mean. Ask for a refresh and a rule review before you rely on a clean result.'}]},
+{title:'Read the conflicts',do:'Open the SoD report tab. For each user decide whether the conflict is open, mitigated, or has a mitigation that has expired.',acts:[
+ {go:'g3',say:'Now the lines. Six users with a conflict.'},
+ {type:{f:'F2',s:'=IF(D2="","Open",IF(E2<DATE(2026,12,5),"Expired","Mitigated"))'},say:'No control means open. A control past its valid date means expired.'},
+ {fill:{F2:'Mitigated',F3:'Open',F4:'Expired',F5:'Mitigated',F6:'Open',F7:'Mitigated'},hl:['F3','F6'],say:'Two conflicts are open. Nobody has accepted them and nothing compensates.'},
+ {hl:['F4','E4'],say:'One mitigation expired in September. The tool may still show it as mitigated. Always check the date yourself.'},
+ {hl:['F2','F5','F7'],say:'And three are mitigated on paper. On paper is the important part.'}]},
+{title:'Test the mitigating control',do:'Open the MC-014 test tab. For each month check that the review was done, and by someone independent of the users reviewed.',acts:[
+ {go:'g4',say:'A mitigating control is a promise: this conflict is acceptable because someone checks every month. Your job is to test the promise.'},
+ {fill:{E2:'OK',E3:'OK',E4:'Not done',E5:'OK',E6:'Not independent',E7:'OK'},hl:['E4'],say:'Six months. August was never done.'},
+ {hl:['E6','C6'],say:'And October was done by one of the two users being reviewed. A person checking their own payments is not a control.'},
+ {hl:['E2','E3','E5','E7'],say:'Four of six. The conflict is listed as mitigated, and for two months it was not. This is the finding that the report alone would never show you.'}]},
+{title:'Test the emergency access reviews',do:'Open the Emergency access tab. Count the working days between use and review for each session and mark the result.',acts:[
+ {go:'g5',say:'Emergency access. The rule: each log is reviewed within five working days.'},
+ {type:{f:'D2',s:'=IF(C2="","",NETWORKDAYS(B2,C2)-1)'},say:'Count working days, as you did for leavers in module one.'},
+ {fill:{D2:'2',D3:'9',D4:'2',D5:'',D6:'3',E2:'OK',E3:'Late',E4:'OK',E5:'Not reviewed',E6:'OK'},hl:['E3','E5'],say:'One was reviewed after nine working days, and one has not been reviewed at all. Two exceptions in five.'}]},
+{title:'Read Process Control',do:'Read the testing status that Process Control shows for the ERP system. Note what each status means for you.',acts:[
+ {go:'g6',say:'The second tool. Process control shows the state of control testing across the company.'},
+ {hl:['r0','r1'],say:'Thirty controls tested and effective. Five deficient, each with an issue and an owner.'},
+ {hl:['r2'],say:'And seven where the test is overdue. Those are tasks in someone\'s inbox. If you join this team, some of them will be yours. Open the inbox on your first day.'}]},
+{title:'Write the conclusions',do:'Write your conclusions: whether the SoD report can be relied on, the conflicts, the mitigating control and emergency access.',acts:[
+ {go:'g7',type:{f:'w1',s:'Not yet. Data is three weeks old and the rules predate the new system. Refresh and rule review requested.'},say:'Write up. First, the report itself.'},
+ {type:{f:'w2',s:'6 conflicts: 2 open, 1 with an expired mitigation, 3 mitigated.'},say:'The conflicts.'},
+ {type:{f:'w3',s:'Operated in 4 of 6 months. August not done; October done by a reviewed user. Not effective.'},say:'The mitigating control.'},
+ {type:{f:'w4',s:'2 of 5 exceptions: E-202 late, E-204 not reviewed.'},say:'And emergency access. The tools gave you the data. The testing was still yours. That is the end of unit six.'}]}
 ]};
-window.WD.days[31]=day;if(window.SIM)window.SIM.add(day);})();
+window.WD.days[31]=day;})();

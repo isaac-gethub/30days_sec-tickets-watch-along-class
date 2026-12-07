@@ -79,6 +79,7 @@ SIM.stateAt=function(step,cues,t){var S={screen:null,props:{},f:{},hl:[],status:
   if(a.key){S.cur=a.cur||'enter';if(dt<1.2)S.key=a.key;if(dt>=.5&&a.then){var th2=a.then;if(th2.go){S.screen=th2.go;S.hl=[];S.popup=null;S.focus=null;delete S.f.cmd;S.status=th2.status||null}if(th2.p)for(var k3 in th2.p)S.props[k3]=th2.p[k3];if(th2.status)S.status=th2.status}}
   if(a.cur&&!a.key)S.cur=a.cur}
  return S};
+K['shot']=function(S,sc){var b=sc.box;return '<div class="shot"><img src="shots/'+sc.src+'.webp" alt="">'+(b?'<i style="left:'+(b[0]/19.2)+'%;top:'+(b[1]/10.2)+'%;width:'+(b[2]/19.2)+'%;height:'+(b[3]/10.2)+'%"></i>':'')+'<em>Real SAP screen</em></div>'};
 SIM.html=function(S){var sc=SIM.screens[S.screen];if(!sc)return '';var f=K[sc.kind];var h=f?f(S,sc):'';if(S.key)h+='<div class="keyf">'+E(S.key)+'</div>';return h};
 SIM.cursorSvg='<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 2l14 8-6 1.5L8 18z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 })();

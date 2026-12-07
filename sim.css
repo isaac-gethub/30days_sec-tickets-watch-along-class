@@ -55,3 +55,5 @@
 .nmsg{position:absolute;left:0;right:0;bottom:0;padding:6px 12px;font-size:12.5px;background:#e9eef5;border-top:1px solid #b8c6d8}.nmsg.s{background:#e3f4e8;color:#166534}.nmsg.e{background:#fdecea;color:#b42318}
 .alv td.ok{color:#166534;font-weight:700}
 .tile{width:170px;height:100px;background:#fff;border:1px solid #c9d3df;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,.08)}.tile b{color:#1f3864;font-size:14px}.tile span{color:#5b6678;font-size:12px}
+
+.shot{position:relative;width:960px;height:510px;margin-top:25px;background:#fff}.shot img{width:100%;height:100%;display:block}.shot i{position:absolute;border:4px solid #e8710a;border-radius:4px;box-shadow:0 0 0 3px rgba(232,113,10,.3)}.shot em{position:absolute;right:8px;bottom:-22px;font:12px Arial;color:#5b6678;font-style:normal}

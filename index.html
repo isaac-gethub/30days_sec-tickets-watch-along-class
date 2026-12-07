@@ -15,7 +15,7 @@ input.t{width:100%;padding:10px;border:1px solid #8aa0ba;border-radius:6px;font-
 #stagebox{margin:8px auto;overflow:hidden;background:#fff;border-radius:8px;border:1px solid #c9d3df}.top{padding:4px 0}.dock{position:sticky;top:0;z-index:30;background:#eef2f7;padding:4px 0 2px}.dock .ctl{margin:4px 0}.dock #bar{margin:4px 0}#stage{transform-origin:0 0}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .ctl button,.ctl select{padding:9px 14px;font-size:15px;border:1px solid #8aa0ba;border-radius:6px;background:#fff;cursor:pointer}
-.ctl button.pp{background:#0b5cad;color:#fff;border-color:#0b5cad;min-width:92px}
+#sc{background:#1f3864;color:#fff;border-radius:6px;padding:9px 12px;font-size:15px;white-space:nowrap}.ctl button.go{background:#e8710a;color:#fff;border-color:#e8710a;font-weight:700;box-shadow:0 0 0 0 rgba(232,113,10,.7);animation:gop 1.2s infinite}@keyframes gop{70%{box-shadow:0 0 0 12px rgba(232,113,10,0)}100%{box-shadow:0 0 0 0 rgba(232,113,10,0)}}.ctl button.pp{background:#0b5cad;color:#fff;border-color:#0b5cad;min-width:92px}
 #cap{background:#fff;border-left:4px solid #0b5cad;padding:6px 12px;border-radius:6px;min-height:44px;font-size:15px}
 #bar{height:8px;background:#d5dde8;border-radius:4px;cursor:pointer;margin:8px 0}#bar i{display:block;height:8px;background:#0b5cad;border-radius:4px;width:0}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.steps button{padding:7px 11px;border:1px solid #c9d3df;background:#fff;border-radius:16px;cursor:pointer;font-size:13px}.steps button.on{background:#1f3864;color:#fff}
@@ -33,7 +33,7 @@ textarea{width:100%;min-height:90px;padding:9px;border:1px solid #8aa0ba;border-
 <button class="btn" id="go">Sign in</button> <button class="btn alt" id="rs">Forgot password</button><p id="lm" class="note"></p></div>
 <div id="vDays" class="hide"><div class="card"><h2 style="margin-top:0">Thirty Days Watch-Along</h2><p>Watch each day's steps run on a <b>simulated practice system</b>, narrated at a followable pace. Do each step yourself on your own laptop as you watch.</p><div class="offl" id="offl"><b>Use on your phone without internet</b><div id="offs">Download the narration once (about 31 MB). After that the app runs with no internet and does not ask you to sign in again on this device.</div><div id="dlbar" class="hide"><i id="dlp"></i></div><button class="btn" id="bDl">Download for offline</button><button class="btn alt hide" id="bInst">Install app on this device</button></div><div class="daylist" id="dl"></div></div></div>
 <div id="vPlay" class="hide"><div class="top"><button class="btn alt" id="back">&larr; All days</button> <b id="dt"></b></div>
-<div class="dock"><div class="ctl"><button id="bPrev">&#9198; Previous</button><button class="pp" id="bPlay">&#9654; Play</button><button id="bNext">Next &#9197;</button><button id="bRep">&#8635; Replay</button>
+<div class="dock"><div class="ctl"><b id="sc"></b><button id="bPrev">&#9198; Previous</button><button class="pp" id="bPlay">&#9654; Play</button><button id="bNext">Next &#9197;</button><button id="bRep">&#8635; Replay</button>
 <select id="spd"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
 <label class="note"><input type="checkbox" id="ap" checked> Pause at end of step</label></div>
 <div id="bar"><i id="pf"></i></div><div id="cap"></div><div id="endc" class="hide"></div></div>
@@ -76,8 +76,8 @@ var CC={};function cuesFor(n){if(!CC[n])CC[n]=fetch('audio/cues_d'+('0'+n).slice
 
 function nextDayN(){var n=DAY.n+1;return window.WD.days[n]?n:0}
 function navState(){var last=SI===DAY.steps.length-1,nx=nextDayN();$('endc').classList.add('hide');
- $('bPrev').disabled=(SI===0);
- if(last){$('bNext').innerHTML=nx?'Next day &#9197;':'End of Days built';$('bNext').disabled=!nx}else{$('bNext').innerHTML='Next &#9197;';$('bNext').disabled=false}}
+ $('bPrev').disabled=(SI===0);$('sc').textContent='Step '+(SI+1)+' of '+DAY.steps.length;$('bNext').classList.remove('go');
+ if(last){$('bNext').innerHTML=nx?'Next day &#9197;':'End of Days built';$('bNext').disabled=!nx}else{$('bNext').innerHTML='Next step &#9197;';$('bNext').disabled=false}}
 function showEnd(){var nx=nextDayN(),h='<b>'+dlabel(DAY.n)+' complete.</b> ';
  h+=nx?'Next up: '+dlabel(nx)+', '+window.WD.days[nx].title+'<br>':'You have finished the whole course. Well done.<br>';
  if(nx)h+='<button class="btn" id="eN">Start '+dlabel(nx)+'</button>';
@@ -90,7 +90,7 @@ function curHtml(S){if(!S.cur)return '';var el=$('stage').querySelector('[data-i
 function placeCursor(){var c=$('cur');if(!c)return;var el=$('stage').querySelector('[data-id="'+c.dataset.t+'"]');if(el){var r=el.getBoundingClientRect(),s=$('stage').getBoundingClientRect(),k=s.width/960;c.style.transition='none';c.style.left=((r.left-s.left)/k+Math.min(40,r.width/2))+'px';c.style.top=((r.top-s.top)/k+r.height/2)+'px'}}
 function setP(on){PLAYING=on;$('bPlay').innerHTML=on?'&#10074;&#10074; Pause':'&#9654; Play';if(on){if(T>=CUES.total-.05)T=0;LAST=performance.now();if(HAVEA){AUD.currentTime=T;AUD.playbackRate=SPD;AUD.play().catch(function(){})}requestAnimationFrame(tick)}else AUD.pause()}
 function tick(){if(!PLAYING)return;var now=performance.now();if(HAVEA&&!AUD.paused)T=AUD.currentTime;else T+=(now-LAST)/1000*SPD;LAST=now;
- if(T>=CUES.total){T=CUES.total;draw();placeCursor();setP(false);if(SI===DAY.steps.length-1){showEnd()}else if(!$('ap').checked)loadStep(SI+1,true);return}
+ if(T>=CUES.total){T=CUES.total;draw();placeCursor();setP(false);if(SI===DAY.steps.length-1){showEnd()}else if(!$('ap').checked)loadStep(SI+1,true);else{$('bNext').innerHTML='Continue to step '+(SI+2)+' of '+DAY.steps.length+' &#9197;';$('bNext').classList.add('go')}return}
  draw();placeCursor();requestAnimationFrame(tick)}
 function seekRel(){draw();placeCursor()}
 $('back').onclick=function(){PLAYING=false;AUD.pause();saveNote();show('vDays')};

@@ -2,6 +2,7 @@
 (function(){window.WD=window.WD||{days:{}};
 var day={n:49,title:'Regulated Industries',
 screens:{
+ x_easyc:{kind:'shot',src:'SX-02_193_start',box:[56,50,232,40]},
  m15map:{kind:'nw:grid',app:'Regulation map',heading:'Three rule sets you will meet, and what each adds',sel:false,cols:['Rule set','Applies to','What it adds to SAP security work'],rows:[{v:['GxP, with electronic records rules','Medicines, medical devices, food','Every role change is a validated change; training before access; electronic signatures; no shared accounts']},{v:['DORA','Banks, insurers and other financial firms in the European Union','Strict control of privileged access; fast incident reporting; a register of technology suppliers']},{v:['NIS2','Energy, transport, health, manufacturing and other essential sectors in the European Union','Risk measures the management must approve; incident reporting clocks; supplier security']}]},
  m15cc:{kind:'nw:grid',app:'Change control',heading:'CC-2291: change to role ZS_QM_BATCH_RELEASE',sel:false,cols:['Required step','Status','Evidence'],rows:[{v:['Impact and risk assessment','Done','Signed 18.11.2026']},{v:['Test script executed in the validation system','Done','Script TS-114, signed by tester']},{v:['Quality assurance approval','Missing','None'],cls:'bad'},{v:['Transport to production','Done 25.11.2026','Import log'],cls:'bad'},{v:['Role documentation updated','Not started','None']}]},
  m15tr:{kind:'nw:grid',app:'Access request with training check',heading:'Requests for the role Batch release',sel:false,cols:['User','Manager approval','Training record: batch release procedure','May be assigned'],rows:[{v:['ANOWAK','Approved','Completed 02.10.2026','Yes']},{v:['RSHAH','Approved','Completed 14.11.2026','Yes']},{v:['LBROWN','Approved','Not completed','No, until trained'],cls:'bad'}]},
@@ -27,7 +28,8 @@ steps:[
  {hl:['r0','r1'],say:'Two users are approved and trained. They may be assigned.'},
  {hl:['r2'],say:'The third is approved by the manager, but has not completed the training. You may not assign the role, whatever the manager says. Approval answers whether they should have it. Training answers whether they are qualified to use it.'}]},
 {title:'Electronic signatures and shared accounts',do:'Read the batch releases signed last week. For each, check which user signed and whether the signature identifies one person.',acts:[
- {go:'m15sig',say:'In this industry a release is signed electronically. The user enters their password again, and that counts as a legal signature.'},
+ {go:'x_easyc',say:'In this industry a release is signed electronically. The user enters their password again, and that counts as a legal signature. To see the signatures, type slash n D S A L in the command field.'},
+ {go:'m15sig',say:'Press Enter, choose last week, and execute. Here are the batch releases that were signed.'},
  {hl:['r0','r1'],say:'Two batches signed by named people. Valid.'},
  {hl:['r2'],say:'One signed by a shared account that four people use. Nobody can say who released that batch, so the signature is worthless and the batch is in question. This is why shared accounts are forbidden, not just discouraged.'}]},
 {title:'What a bank expects',do:'Read the DORA expectations at a financial sector client. For each, note what it means in SAP and what evidence you provide.',acts:[

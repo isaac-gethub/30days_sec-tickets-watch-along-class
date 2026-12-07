@@ -3,6 +3,9 @@
 var T='Identity governance tool';
 var day={n:43,title:'IAM Tools and the Identity Lifecycle',
 screens:{
+ x_01:{kind:'shot',src:'S4-05_034_stop_screen'},
+ x_01t:{kind:'shot',src:'S4-05_033_type_tcode',box:[56,50,232,40]},
+ x_easy:{kind:'shot',src:'SX-02_193_start'},
  m9who:{kind:'nw:grid',app:'Who does what',heading:'Four systems, four jobs',sel:false,cols:['System','Examples','Its job'],rows:[{v:['HR system','SuccessFactors, Workday','The source of truth for who works here, in which job']},{v:['Identity governance tool','SailPoint, Saviynt, SAP Identity Management','Holds one identity per person and decides what access follows']},{v:['Directory and sign-on','Microsoft Entra ID, Okta','Logs people on, once, for every application']},{v:['GRC Access Control','SAP','Checks SAP access for SoD risk, and can provision it']}]},
  m9life:{kind:'nw:grid',app:T,heading:'Joiner, mover, leaver',sel:false,cols:['Event','Trigger','What should happen to SAP access'],rows:[{v:['Joiner','HR hire record, start date','User created; basic access for the job assigned']},{v:['Mover','HR change of position or department','New access added, and old access removed']},{v:['Leaver','HR termination record, end date','User locked on the last day; roles removed later']}]},
  m9birth:{kind:'nw:grid',app:T,heading:'Birthright rules: access given by HR attributes',sel:false,cols:['Rule','If the HR record says','The person receives'],rows:[{v:['R01','Any active employee','Employee self-service role']},{v:['R02','Department Warehouse','Business role Warehouse clerk']},{v:['R03','Job code Accounts payable clerk','Business role AP clerk']},{v:['R04','Country UK','Finance display, all company codes'],cls:'bad'}]},
@@ -42,7 +45,10 @@ steps:[
  {hl:['r2'],say:'A leaver, terminated three weeks ago, still active in SAP. The lock did not arrive.'},
  {hl:['r3'],say:'And a mover, who changed jobs two months ago.'}]},
 {title:'Look at the mover in SAP',do:'Display the roles of SOYELARAN in SU01. Separate the roles from the old job and the new job. Name the conflict.',acts:[
- {go:'m9mov',say:'Look at the mover in S U zero one.'},
+ {go:'x_easy',say:'Look at the mover in SAP. Start on SAP Easy Access.'},
+ {go:'x_01t',say:'In the command field, type slash n S U zero one.'},
+ {go:'x_01',say:'Press Enter. In User, type the user name, and click Display.'},
+ {go:'m9mov',say:'Open the Roles tab. Here are the roles of the mover.'},
  {hl:['r2','r3'],say:'The treasury roles from the new job, including the payment run.'},
  {hl:['r0','r1'],say:'And the accounts payable roles from the old job, including vendor maintenance, never removed.'},
  {hl:['r1','r3'],say:'Vendor maintenance with the payment run. Pair number one from unit one. Nobody requested this conflict. It grew, because the mover process only adds.'}]},

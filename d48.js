@@ -2,6 +2,7 @@
 (function(){window.WD=window.WD||{days:{}};
 var day={n:48,title:'Data Privacy',
 screens:{
+ x_easyc:{kind:'shot',src:'SX-02_193_start',box:[56,50,232,40]},
  m14data:{kind:'nw:grid',app:'Personal data map',heading:'Where personal data lives in the Halden SAP systems',sel:false,cols:['Whose data','Held in','Examples','Sensitivity'],rows:[{v:['Employees','HR master data and payroll','Address, bank details, pay, absence','High']},{v:['Applicants','Recruiting','CV, interview notes','High']},{v:['Customers and suppliers who are individuals','Business partner','Contact, bank details','Medium']},{v:['SAP users','User master','Name, e-mail, logon history','Low']}]},
  m14who:{kind:'nw:grid',app:'Display access review',sys:'S4P',heading:'Who can display employee bank details in production',sel:false,cols:['Route','Through','Users','Expected'],rows:[{v:['HR master data, bank details','Roles for HR administrators','6','Yes']},{v:['Payroll results','Role for payroll officers','3','Yes']},{v:['Direct table display, all tables','Role Z_FI_REPORTS','60','No'],cls:'bad'},{v:['Firefighter','FF_HR_01, logged','On request','Yes']}]},
  m14mask:{kind:'nw:grid',app:'UI masking',heading:'Field: bank account number',sel:false,cols:['Who looks','What they see'],rows:[{v:['Payroll officer','GB29 NWBK 6016 1331 9268 19']},{v:['HR administrator','**** **** **** **** **68 19']},{v:['Line manager','Field hidden']},{v:['Anyone through direct table display','GB29 NWBK 6016 1331 9268 19'],cls:'bad'}]},
@@ -29,7 +30,8 @@ steps:[
  {hl:['r2'],say:'A line manager does not see the field at all.'},
  {hl:['r3'],say:'But masking works on the screens it is configured for. Direct table display shows everything. So the sixty users from the last step see the full number. Fix the access first. Masking does not rescue a role that is too wide.'}]},
 {title:'Read the access log',do:'Open the read access log for the pay of the chief executive. For each entry note the user, the channel and whether a reason is on record.',acts:[
- {go:'m14ral',say:'A second protection is logging who looked. Read access logging records the display of chosen fields.'},
+ {go:'x_easyc',say:'A second protection is logging who looked. Read access logging records the display of chosen fields. On SAP Easy Access, type slash n S R A L manager in the command field.'},
+ {go:'m14ral',say:'Press Enter, and open the Monitor tab. Search the log for the pay record.'},
  {hl:['r0','r1'],say:'Two payroll users, during the monthly payroll. Expected.'},
  {hl:['r2'],say:'A support user, at ten past eleven at night, with no ticket. It may be innocent. But someone must ask, and without this log nobody would know to.'}]},
 {title:'Check retention',do:'Open the retention rules. For each kind of data note the rule and whether it is running. Find what is overdue.',acts:[

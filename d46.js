@@ -2,6 +2,11 @@
 (function(){window.WD=window.WD||{days:{}};
 var day={n:46,title:'Security Notes, Patching and Hardening',
 screens:{
+ x_easy:{kind:'shot',src:'SX-02_193_start'},
+ x_parat:{kind:'shot',src:'SX-10_216_type_program',box:[163,207,375,31]},
+ x_sa38:{kind:'shot',src:'SX-04_205_stop_screen'},
+ x_sa38p:{kind:'shot',src:'SX-04_205_stop_screen',box:[163,207,375,31]},
+ x_sa38t:{kind:'shot',src:'SX-04_204_type_tcode',box:[56,50,232,40]},
  m12day:{kind:'nw:grid',app:'SAP Security Patch Day, December 2026',heading:'This month: notes released (invented examples)',sel:false,cols:['Note','Title','Priority','Score'],rows:[{v:['Note A','Missing authorization check in a finance report','HotNews','9.6'],cls:'bad'},{v:['Note B','Code injection in a remote-enabled function','High','8.1']},{v:['Note C','Information disclosure in a web service','Medium','5.3']},{v:['Note D','Cross-site scripting in an old web application','Medium','4.7']}]},
  m12rel:{kind:'nw:grid',app:'System Recommendations',sys:'S4P',heading:'Security notes relevant for S4P',sel:false,cols:['Note','Priority','Relevant for S4P','Status','Open for'],rows:[{v:['Note A','HotNews','Yes','New','2 days']},{v:['Note B','High','Yes','New','2 days']},{v:['Note D','Medium','No, component not installed','Not relevant','']},{v:['Note from October','HotNews','Yes','New','54 days'],cls:'bad'}]},
  m12std:{kind:'nw:grid',app:'Halden standard',heading:'How fast a security note must be handled',sel:false,cols:['Priority','Decision within','In production within'],rows:[{v:['HotNews','2 working days','14 days']},{v:['High','5 working days','30 days']},{v:['Medium and low','Next monthly review','Next quarterly release']}]},
@@ -33,13 +38,19 @@ steps:[
  {hl:['r2'],say:'Then your part. This note adds an authorization check. Users who could run the report yesterday may fail tomorrow. Test with real roles, with a finance tester.'},
  {hl:['r3','r4'],say:'Import, and confirm the status changed to implemented. Five steps, each with evidence.'}]},
 {title:'Check the hardening baseline',do:'Compare the profile parameters in S4P with the hardening baseline. List each gap and what it means.',acts:[
- {go:'m12par',say:'Notes fix defects in the software. Hardening is about how the system is configured. Compare production with the baseline.'},
+ {go:'x_easy',say:'Notes fix defects in the software. Hardening is about how the system is configured. To check it, start on SAP Easy Access.'},
+ {go:'x_sa38t',say:'In the command field, type slash n S A three eight.'},
+ {go:'x_sa38',say:'Press Enter.'},
+ {go:'x_parat',say:'In Program, type R S param.'},
+ {go:'m12par',say:'Click Execute, or press F 8. Compare production with the baseline.'},
  {hl:['r0','r2'],say:'Two meet the baseline. The emergency logon of the built in super user is switched off, and remote calls are checked.'},
  {hl:['r1'],say:'Old weak password hashes are still accepted. An attacker who reads the user table can crack them quickly.'},
  {hl:['r3'],say:'The gateway accepts programs that are not on its list. That is a known way into a system.'},
  {hl:['r4'],say:'And table logging is off. Changes to configuration tables leave no record. In unit six of this module, that is how a control was switched off unseen.'}]},
 {title:'Check the standard users',do:'Read the standard user report for S4P. For each user note whether it is locked and whether its password was changed.',acts:[
- {go:'m12usr',say:'Every SAP system is delivered with the same standard users. Attackers try them first.'},
+ {go:'x_sa38t',say:'Every SAP system is delivered with the same standard users. Attackers try them first. Type slash n S A three eight again.'},
+ {go:'x_sa38p',say:'Press Enter. In Program, type R S U S R zero zero three.'},
+ {go:'m12usr',say:'Click Execute. Here are the standard users in every client.'},
  {hl:['r0','r2','r4'],say:'The built in super user is locked in both clients, with a changed password. So is the support user.'},
  {hl:['r1'],say:'This one is not locked, but its password was changed. It is needed for some basis tasks. Accept it, and record why.'},
  {hl:['r3'],say:'The transport user still has its default password. That password is published on the internet. Fix this today.'}]},

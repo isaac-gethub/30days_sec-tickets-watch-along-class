@@ -2,6 +2,10 @@
 (function(){window.WD=window.WD||{days:{}};
 var day={n:52,title:'AI and Automation',
 screens:{
+ x_easy:{kind:'shot',src:'SX-02_193_start'},
+ x_suim:{kind:'shot',src:'S4-06_042_stop_screen'},
+ x_suimt:{kind:'shot',src:'S4-06_041_type_tcode',box:[56,50,232,40]},
+ x_usel:{kind:'shot',src:'SX-05_207_stop_screen'},
  m18map:{kind:'nw:grid',app:'Three topics',heading:'Where AI and automation meet SAP security',sel:false,cols:['Topic','The question','Your role'],rows:[{v:['AI assistants inside SAP','What can a user reach by asking in plain words?','Control who has the assistant, and fix wide access first']},{v:['Bots and automated users','What may a robot do, and who answers for it?','Give each bot its own user, least privilege and an owner']},{v:['AI in your own work','What may I put into an AI tool?','Use it to work faster, without leaking client data']}]},
  m18as:{kind:'nw:grid',app:'AI assistant in S/4HANA',heading:'Same question, three users',sel:false,cols:['User asks','User already holds','The assistant answers'],rows:[{v:['Show open invoices for supplier 4711','AP clerk role','The list, as in the usual app']},{v:['Show the salaries in department Finance','No HR access','Refused: no authorization']},{v:['Show the salaries in department Finance','Reporting role with display of all tables','The full salary list'],cls:'bad'}]},
  m18en:{kind:'nw:grid',app:'Assistant set-up',heading:'Who has the assistant, and what is recorded',sel:false,cols:['Setting','Value','Assessment'],rows:[{v:['Access given through','Role collection, mapped to a group','Good']},{v:['The group','All users, including external contractors','Too wide'],cls:'bad'},{v:['Requests recorded','Yes','Good']},{v:['Records reviewed by anyone','No','Gap'],cls:'bad'}]},
@@ -28,7 +32,11 @@ steps:[
  {hl:['r1'],say:'But the group is everyone, including external contractors. Start with a small group.'},
  {hl:['r2','r3'],say:'Requests are recorded, and nobody reviews the records. A log that nobody reads. You have seen that finding before.'}]},
 {title:'Review the bot users',do:'Open the list of automation users. For each, check what it does, its roles, its owner and where its password is kept.',acts:[
- {go:'m18bt',say:'Bots. A bot is a user, and every rule for users applies.'},
+ {go:'x_easy',say:'Bots. A bot is a user, and every rule for users applies. To list them, start on SAP Easy Access.'},
+ {go:'x_suimt',say:'In the command field, type slash n S U I M.'},
+ {go:'x_suim',say:'Press Enter. Open User, then Users by Complex Selection Criteria.'},
+ {go:'x_usel',say:'Select the user types System and Service, and execute.'},
+ {go:'m18bt',say:'Here are the automation users in production.'},
  {hl:['r0'],say:'This one is right. Its own user, one narrow role, a named owner, and the password in a vault.'},
  {hl:['r1'],say:'This one enters invoices and can also run payments. A segregation of duties conflict inside a robot. It has no owner, and its password is written in the script.'},
  {hl:['r2'],say:'And here a bot runs under a real person\'s user. Every action is recorded as that person. Nobody can tell what the person did and what the bot did. Never allow it.'}]},

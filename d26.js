@@ -18,7 +18,7 @@ steps:[
  {hl:['r0','r1','r2','r3'],say:'Derived from the pattern you learned on day eight, display heavy, one plant, and valid until the contract ends.'},
  {say:'Get your trainer to sign off before you build a single request, and write the rule: no per user hand picking.'}]},
 {title:'Upload the requests',do:'Create the ARM requests with the request upload mechanism: one per user, the roster certification email attached as evidence. Submit and process through the practice workflow.',acts:[{go:'d26up',say:'One request per user, created from the corrected file.'},
- {hl:['r0'],say:'The certification email from the roster owner is attached as evidence. Submit, and process through the practice workflow.'}]},
+ {hl:['r0'],say:'The certification email from the roster owner is attached as evidence. Submit, and process through the practice workflow. On a real system, the bulk upload link depends on how G R C is set up. Where it is missing, requests are entered one at a time.'}]},
 {title:'Execute and verify mechanically',do:'Provision, export SUIM users by roles, and diff against the extract: the count and a sample of five. Zero mismatches means proceed. Any mismatch means stop, find it, fix it, re diff.',acts:[{go:'d26diff',say:'Never trust that it worked. Compare it.'},
  {hl:['r0','r1'],say:'The count in your extract against the count in the user and role export.'},
  {hl:['r2','r3'],say:'Then a sample of five. Zero mismatches, you proceed. One mismatch, you stop, find it, fix it, and compare again.'}]},

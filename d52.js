@@ -3,7 +3,7 @@
 var day={n:52,title:'AI and Automation',
 screens:{
  x_easy:{kind:'shot',src:'SX-02_193_start'},
- x_suim:{kind:'shot',src:'S4-06_042_stop_screen'},
+ x_suim:{kind:'shot',src:'C4-20_SUIM_users',box:[72,332,330,30]},
  x_suimt:{kind:'shot',src:'S4-06_041_type_tcode',box:[56,50,232,40]},
  x_usel:{kind:'shot',src:'SX-05_207_stop_screen'},
  m18map:{kind:'nw:grid',app:'Three topics',heading:'Where AI and automation meet SAP security',sel:false,cols:['Topic','The question','Your role'],rows:[{v:['AI assistants inside SAP','What can a user reach by asking in plain words?','Control who has the assistant, and fix wide access first']},{v:['Bots and automated users','What may a robot do, and who answers for it?','Give each bot its own user, least privilege and an owner']},{v:['AI in your own work','What may I put into an AI tool?','Use it to work faster, without leaking client data']}]},

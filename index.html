@@ -65,13 +65,13 @@ function home(){for(var k in window.WD.days){if(window.realNav)window.realNav(wi
  $('dl').innerHTML=h;[].forEach.call($('dl').querySelectorAll('button[data-d]'),function(b){b.onclick=function(){openDay(+b.dataset.d)}});show('vDays')}
 function openDay(n){DAY=window.WD.days[n];if(window.SIM&&window.SIM.add)window.SIM.add(DAY);$('dt').textContent=dlabel(n)+': '+DAY.title;
  $('sl').innerHTML=DAY.steps.map(function(s,i){return '<button data-i="'+i+'">'+(s.aud===0?'Background':s.aud+'. '+s.title)+'</button>'}).join('');
- [].forEach.call($('sl').querySelectorAll('button'),function(b){b.onclick=function(){loadStep(+b.dataset.i,true)}});show('vPlay');window.scrollTo(0,0);fit();setTimeout(fit,50);loadStep(0,false)}
+ [].forEach.call($('sl').querySelectorAll('button'),function(b){b.onclick=function(){loadStep(+b.dataset.i,true)}});show('vPlay');window.scrollTo(0,0);fit();setTimeout(fit,50);loadStep(0,true)}
 function fit(){var box=$('stagebox'),wr=document.querySelector('.wrap').clientWidth-4,top=box.getBoundingClientRect().top+window.scrollY,avail=window.innerHeight-top-12,s=Math.max(.4,Math.min(1,wr/960,avail/560));$('stage').style.transform='scale('+s+')';box.style.width=(960*s)+'px';box.style.height=(560*s)+'px'}
 window.onresize=fit;
-function loadStep(i,play){saveNote();SI=i;var st=DAY.steps[i];PLAYING=false;AUD.pause();T=0;
+function loadStep(i,play){saveNote();SI=i;var st=DAY.steps[i];PLAYING=false;AUD.pause();T=0;$('bPlay').innerHTML='&#9654; Play';var tk=window.LTK=(window.LTK||0)+1;
  [].forEach.call($('sl').children,function(b,k){b.classList.toggle('on',k===i)});navState();$('doo').innerHTML='<b>'+(st.aud===0?'Read first:':'Do this yourself:')+'</b> '+st.do+(st.why?'<div style="margin-top:6px"><b>Why this step: </b>'+st.why+'</div>':'');
  var base='audio/d'+('0'+DAY.n).slice(-2)+'_s'+st.aud;HAVEA=false;CUES=SIM.cues(st,null);
- cuesFor(DAY.n).then(function(all){var c=all&&all[st.aud];if(c){CUES=c;CUES.total=c[c.length-1][0]+c[c.length-1][1]+.5;AUD.src=base+'.mp3';AUD.playbackRate=SPD;HAVEA=true}draw();if(play)setP(true)}).catch(function(){draw();if(play)setP(true)});
+ cuesFor(DAY.n).then(function(all){if(tk!==window.LTK)return;var c=all&&all[st.aud];if(c){CUES=c;CUES.total=c[c.length-1][0]+c[c.length-1][1]+.5;AUD.src=base+'.mp3';AUD.playbackRate=SPD;HAVEA=true}draw();if(play)setP(true)}).catch(function(){if(tk!==window.LTK)return;draw();if(play)setP(true)});
  $('nt').value=NOTES['d'+DAY.n+'s'+i]||'';$('ns').textContent='';loadNote()}
 var CC={};function cuesFor(n){if(!CC[n])CC[n]=fetch('audio/cues_d'+('0'+n).slice(-2)+'.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});return CC[n]}
 
@@ -84,7 +84,7 @@ function showEnd(){var nx=nextDayN(),h='<b>'+dlabel(DAY.n)+' complete.</b> ';
  if(nx)h+='<button class="btn" id="eN">Start '+dlabel(nx)+'</button>';
  h+='<button class="btn alt" id="eR">Watch '+dlabel(DAY.n)+' again</button><button class="btn alt" id="eA">All days</button>';
  $('endc').innerHTML=h;$('endc').classList.remove('hide');
- if(nx)$('eN').onclick=function(){openDay(nx)};$('eR').onclick=function(){loadStep(0,false)};$('eA').onclick=function(){$('back').click()}}
+ if(nx)$('eN').onclick=function(){openDay(nx)};$('eR').onclick=function(){loadStep(0,true)};$('eA').onclick=function(){$('back').click()}}
 function draw(){var st=DAY.steps[SI],S=SIM.stateAt(st,CUES,T);$('stage').innerHTML=SIM.html(S)+curHtml(S);$('cap').textContent=S.cap||'';$('pf').style.width=Math.min(100,T/CUES.total*100)+'%'}
 function curHtml(S){if(!S.cur)return '';var el=$('stage').querySelector('[data-id="'+S.cur+'"]');var x=480,y=300;
  var tmp=document.createElement('div');tmp.innerHTML='';return '<div class="cursor'+(S.clickAge<.5?' click':'')+'" id="cur" data-t="'+S.cur+'">'+SIM.cursorSvg+'</div>'}
@@ -94,7 +94,7 @@ function tick(){if(!PLAYING)return;var now=performance.now();if(HAVEA&&!AUD.paus
  if(T>=CUES.total){T=CUES.total;draw();placeCursor();setP(false);if(SI===DAY.steps.length-1){showEnd()}else if(!$('ap').checked)loadStep(SI+1,true);else{$('bNext').innerHTML='Continue to step '+(SI+2)+' of '+DAY.steps.length+' &#9197;';$('bNext').classList.add('go')}return}
  draw();placeCursor();requestAnimationFrame(tick)}
 function seekRel(){draw();placeCursor()}
-$('back').onclick=function(){PLAYING=false;AUD.pause();saveNote();show('vDays')};
+$('back').onclick=function(){PLAYING=false;AUD.pause();window.LTK=(window.LTK||0)+1;$('bPlay').innerHTML='&#9654; Play';saveNote();show('vDays')};
 $('bPlay').onclick=function(){setP(!PLAYING)};
 $('bNext').onclick=function(){if(SI<DAY.steps.length-1)loadStep(SI+1,true);else if(nextDayN())openDay(nextDayN())};
 $('bPrev').onclick=function(){if(T>3)loadStep(SI,true);else if(SI>0)loadStep(SI-1,true);else loadStep(0,true)};

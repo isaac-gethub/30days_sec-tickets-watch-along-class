@@ -89,7 +89,7 @@ var CC={};function cuesFor(n){if(!CC[n])CC[n]=fetch('audio/cues_d'+('0'+n).slice
 
 function nextDayN(){if(DEMO){var i=DEMOD.indexOf(DAY.n);return i>-1&&i<DEMOD.length-1?DEMOD[i+1]:0}var n=DAY.n+1;return window.WD.days[n]?n:0}
 function navState(){var last=SI===DAY.steps.length-1,nx=nextDayN();$('endc').classList.add('hide');
- $('bPrev').disabled=(SI===0);$('sc').textContent='Step '+(SI+1)+' of '+DAY.steps.length;$('bNext').classList.remove('go');
+ $('bPrev').disabled=(SI===0);var bf=(DAY.steps[0].aud===0)?1:0;$('sc').textContent=(bf&&SI===0)?'Briefing':'Step '+(SI+1-bf)+' of '+(DAY.steps.length-bf);$('bNext').classList.remove('go');
  if(last){$('bNext').innerHTML=nx?'Next day &#9197;':'End of Days built';$('bNext').disabled=!nx}else{$('bNext').innerHTML='Next step &#9197;';$('bNext').disabled=false}}
 function showEnd(){var nx=nextDayN(),h='<b>'+dlabel(DAY.n)+' complete.</b> ';
  h+=nx?'Next up: '+dlabel(nx)+', '+window.WD.days[nx].title+'<br>':(DEMO?'That was the free demo.<br>':'You have finished the whole course. Well done.<br>');
@@ -103,7 +103,7 @@ function curHtml(S){if(!S.cur)return '';var el=$('stage').querySelector('[data-i
 function placeCursor(){var c=$('cur');if(!c)return;var el=$('stage').querySelector('[data-id="'+c.dataset.t+'"]');if(el){var r=el.getBoundingClientRect(),s=$('stage').getBoundingClientRect(),k=s.width/960;c.style.transition='none';c.style.left=((r.left-s.left)/k+Math.min(40,r.width/2))+'px';c.style.top=((r.top-s.top)/k+r.height/2)+'px'}}
 function setP(on){PLAYING=on;$('bPlay').innerHTML=on?'&#10074;&#10074; Pause':'&#9654; Play';if(on){if(T>=CUES.total-.05)T=0;LAST=performance.now();if(HAVEA){AUD.currentTime=T;AUD.playbackRate=SPD;AUD.play().catch(function(e){if(e&&e.name==='NotAllowedError'){setP(false)}})}requestAnimationFrame(tick)}else AUD.pause()}
 function tick(){if(!PLAYING)return;var now=performance.now();if(HAVEA&&!AUD.paused)T=AUD.currentTime;else T+=(now-LAST)/1000*SPD;LAST=now;
- if(T>=CUES.total){T=CUES.total;draw();placeCursor();setP(false);if(SI===DAY.steps.length-1){showEnd()}else if(!$('ap').checked)loadStep(SI+1,true);else{$('bNext').innerHTML='Continue to step '+(SI+2)+' of '+DAY.steps.length+' &#9197;';$('bNext').classList.add('go')}return}
+ if(T>=CUES.total){T=CUES.total;draw();placeCursor();setP(false);if(SI===DAY.steps.length-1){showEnd()}else if(!$('ap').checked)loadStep(SI+1,true);else{$('bNext').innerHTML='Continue to step '+(SI+2-((DAY.steps[0].aud===0)?1:0))+' of '+DAY.steps.length+' &#9197;';$('bNext').classList.add('go')}return}
  draw();placeCursor();requestAnimationFrame(tick)}
 function seekRel(){draw();placeCursor()}
 $('back').onclick=function(){PLAYING=false;AUD.pause();window.LTK=(window.LTK||0)+1;$('bPlay').innerHTML='&#9654; Play';saveNote();show('vDays')};
